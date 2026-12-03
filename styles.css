@@ -2902,3 +2902,14 @@ input[type="range"]::-moz-range-thumb {
 .flag-btn[data-choice="red"].is-picked { background: #B42318 !important; color: #FFFFFF !important; }
 .flag-verdict.v-red { border-left-color: #B42318 !important; }
 .flag-verdict.v-red .flag-verdict-head { color: #B42318 !important; }
+
+/* Subtle editorial colophon — Torah, Chazal & community authorities */
+.colophon-note {
+  margin: 18px 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(21, 35, 40, 0.14);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
