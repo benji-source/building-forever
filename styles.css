@@ -1609,6 +1609,33 @@ input[type="range"]::-moz-range-thumb {
   color: var(--bone);
   border-top: 1.5px solid var(--ink);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* Hardware-locked GPU compositing layer: eliminates iOS Safari / in-app browser scroll lag */
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  contain: layout style paint;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.bottom-stepper button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+.bottom-stepper button:active {
+  opacity: 0.78;
+}
+.top-bar, .chrome-bar, header {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+html {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 @media (min-width: 920px) {
