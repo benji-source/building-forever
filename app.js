@@ -14,7 +14,7 @@
 
   const MODULES = COURSE.modules;
   const TOTAL_MODS = MODULES.length; // 9
-  const TOTAL_SCREENS = 5;
+  const TOTAL_SCREENS = 6;
 
   const STORAGE = {
     track: "bf_full_v1_track",
@@ -95,6 +95,10 @@
     dilemmaTwistOpen: false,
     letterOpen: { "0": false, "1": false },
     letterTwistOpen: false,
+    // Real Situations searchable library state
+    sitQuery: "",
+    sitStage: "all",
+    sitOpenIds: new Set(["sit-24"]),
   };
 
   function getCompletedSet(track = state.track) {
@@ -292,6 +296,7 @@
     if (num === 3) renderModules();
     if (num === 4) renderReader();
     if (num === 5) renderCompass();
+    if (num === 6) renderSituations();
 
     if (updateHash && window.history && window.history.replaceState) {
       window.history.replaceState(null, "", `#s${num}`);
@@ -356,6 +361,7 @@
     if (state.screen === 3) renderModules();
     if (state.screen === 4) renderReader();
     if (state.screen === 5) renderCompass();
+    if (state.screen === 6) renderSituations();
   }
 
   // --------------------------------------------------------------------------
@@ -530,6 +536,56 @@
         </button>
       `;
     }).join("");
+  }
+
+  function renderSpectrumCard(mod) {
+    const host = document.getElementById("rSpectrumSection");
+    if (!host) return;
+    const sp = mod.spectrum;
+    if (!sp) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+
+    const saved = isBookmarked(sp.id);
+    host.hidden = false;
+    host.innerHTML = `
+      <div class="spectrum-card" data-spectrum-id="${escapeHtml(sp.id)}">
+        <div class="spectrum-header">
+          <div class="spectrum-header-copy">
+            <span class="mono spectrum-kicker">${escapeHtml(sp.kicker)}</span>
+            <h3 class="spectrum-title">${escapeHtml(sp.title)}</h3>
+            <p class="spectrum-intro">${escapeHtml(sp.intro)}</p>
+          </div>
+          <button
+            type="button"
+            class="bookmark-btn bookmark-btn-light no-print ${saved ? "is-saved" : ""}"
+            data-bookmark-spectrum="${mod.num}"
+            aria-pressed="${saved ? "true" : "false"}"
+            aria-label="${saved ? `Remove ${escapeHtml(sp.title)} from Clarity Sheet` : `Save ${escapeHtml(sp.title)} to Clarity Sheet`}"
+            title="${saved ? "Saved to Clarity Sheet" : "Save to Clarity Sheet"}"
+          >${bookmarkSvg(saved)}</button>
+        </div>
+        <div class="spectrum-cases">
+          ${sp.cases.map((c) => `
+            <div class="spectrum-case">
+              <div class="mono spectrum-case-label">${escapeHtml(c.label)}</div>
+              <p class="spectrum-case-sit">${escapeHtml(c.situation)}</p>
+              <p class="spectrum-case-read">${escapeHtml(c.read)}</p>
+            </div>
+          `).join("")}
+        </div>
+        <div class="spectrum-anchors">
+          ${sp.anchors.map((a) => `
+            <div class="spectrum-anchor">
+              <h4 class="spectrum-anchor-head">${escapeHtml(a.heading)}</h4>
+              <p class="spectrum-anchor-body">${escapeHtml(a.body)}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
   }
 
   function renderDecodeCard(mod) {
@@ -878,6 +934,7 @@
     document.getElementById("rTrackCalloutLabel").textContent = trackBit.label;
     document.getElementById("rTrackCalloutBody").innerHTML = trackBit.prose.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
 
+    renderSpectrumCard(mod);
     renderDecodeCard(mod);
 
     renderMyths(mod, trackBit);
@@ -975,7 +1032,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // SCREEN 05 — MY BUILDING FOREVER COMPASS
+  // SCREEN 05 — MY COMPASS & PRINTABLE CLARITY SHEET PDF
   // --------------------------------------------------------------------------
   function renderCompass() {
     const doneSet = getCompletedSet();
@@ -985,7 +1042,97 @@
     document.getElementById("cProgressBadge").textContent = `${doneSet.size} / ${TOTAL_MODS} COMPLETE`;
     document.getElementById("cEpilogueIntro").textContent = COURSE.epilogueIntro;
 
-    // 1. Gut-Check Shifts
+    const cs = COURSE.claritySheet;
+    if (cs) {
+      const titleEl = document.getElementById("cClarityTitle");
+      const subEl = document.getElementById("cClaritySubtitle");
+      const aHead = document.getElementById("cAnchorsHead");
+      const aList = document.getElementById("cAnchorsList");
+      const gHead = document.getElementById("cGroundHead");
+      const gIntro = document.getElementById("cGroundIntro");
+      const gList = document.getElementById("cGroundCheckList");
+
+      if (titleEl) titleEl.textContent = cs.title;
+      if (subEl) subEl.textContent = cs.subtitle;
+      if (aHead) aHead.textContent = cs.anchorsTitle;
+      if (aList) {
+        aList.innerHTML = cs.anchors.map((a) => `
+          <li class="clarity-anchor-item">
+            <span class="clarity-anchor-num mono">${escapeHtml(a.num)}</span>
+            <div class="clarity-anchor-copy">
+              <div class="clarity-anchor-head">${escapeHtml(a.head)}</div>
+              <p class="clarity-anchor-body">${escapeHtml(a.body)}</p>
+            </div>
+          </li>
+        `).join("");
+      }
+      if (gHead) gHead.textContent = "03 · WHEN YOU’RE STUCK ON DATE 4 — OR ENGAGED";
+      if (gIntro) gIntro.textContent = cs.groundCheckIntro;
+      if (gList) {
+        gList.innerHTML = cs.groundCheck.map((item, idx) => `
+          <div class="clarity-ground-item">
+            <div class="clarity-ground-q"><span class="mono clarity-ground-idx">0${idx + 1}.</span> ${escapeHtml(item.q)}</div>
+            <p class="clarity-ground-a">${escapeHtml(item.a)}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    // 2. Saved Highlights (Bookmarked Concept Breakdowns, Takeaways, Spectrum & Real Situations)
+    const savedBlock = document.getElementById("cSavedBlock");
+    const savedHost = document.getElementById("cSavedList");
+    const savedCountBadge = document.getElementById("cSavedCountBadge");
+    const bookmarks = getBookmarks();
+    if (savedCountBadge) savedCountBadge.textContent = `${bookmarks.length} SAVED`;
+    if (savedBlock) savedBlock.classList.toggle("is-empty", bookmarks.length === 0);
+    if (savedHost) {
+      if (bookmarks.length === 0) {
+        savedHost.innerHTML = `
+          <div class="compass-saved-empty">
+            Nothing pinned yet — and your Clarity Sheet already stands complete on its own. Tap the bookmark icon on any Concept Breakdown, One Line to Keep, or Real Situation Q&amp;A to add it here.
+          </div>
+        `;
+      } else {
+        const typeLabelMap = {
+          decode: "CONCEPT BREAKDOWN",
+          takeaway: "ONE LINE TO KEEP",
+          prompt: "CHAPTER PROMPT",
+          spectrum: "MIND VS. HEART",
+          situation: "REAL SITUATION",
+        };
+        savedHost.innerHTML = bookmarks.map((b) => {
+          const typeLabel = typeLabelMap[b.type] || "HIGHLIGHT";
+          const isSit = b.type === "situation";
+          const sectionKey = b.type === "prompt" ? "reflection" : (b.type === "decode" ? "decode" : "takeaway");
+          const rowsHtml = Array.isArray(b.rows) && b.rows.length > 0
+            ? `<div class="compass-saved-rows">${b.rows.map((r) => `<div class="compass-saved-row"><strong>${escapeHtml(r.term)}:</strong> ${escapeHtml(r.meaning)}</div>`).join("")}</div>`
+            : `<p class="compass-saved-text">${escapeHtml(b.text || "")}</p>`;
+          const jumpBtn = isSit
+            ? `<button type="button" class="compass-jump-btn mono" data-goto="6">OPEN Q&amp;A →</button>`
+            : `<button type="button" class="compass-jump-btn mono" data-jump-bookmark="${b.modNum}:${sectionKey}">OPEN CH. 0${b.modNum} →</button>`;
+          const tagText = isSit
+            ? `REAL SITUATION · CH. 0${b.modNum}`
+            : `MOD. 0${b.modNum} · ${typeLabel}`;
+          return `
+            <div class="compass-saved-card" data-saved-id="${escapeHtml(b.id)}">
+              <div class="compass-saved-head mono">
+                <span class="compass-saved-tag">${tagText}</span>
+                <div class="compass-saved-actions no-print">
+                  ${jumpBtn}
+                  <button type="button" class="compass-remove-btn mono" data-remove-bookmark="${escapeHtml(b.id)}" aria-label="Remove ${escapeHtml(b.title)} from Saved Highlights">REMOVE ✕</button>
+                </div>
+              </div>
+              <div class="compass-saved-title">${escapeHtml(b.title)}</div>
+              ${b.subtitle ? `<p class="compass-saved-sub">${escapeHtml(b.subtitle)}</p>` : ""}
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // 4. Gut-Check Shifts (omitted cleanly in print if none logged!)
+    const shiftsBlock = document.getElementById("cShiftsBlock");
     const shiftsHost = document.getElementById("cShiftsList");
     if (shiftsHost) {
       const logged = MODULES.filter((m) => {
@@ -994,6 +1141,7 @@
           safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`) !== null
         );
       });
+      if (shiftsBlock) shiftsBlock.classList.toggle("is-empty", logged.length === 0);
       const showMods = logged.length > 0 ? logged : [MODULES[0], MODULES[3], MODULES[4], MODULES[7], MODULES[8]];
 
       shiftsHost.innerHTML = showMods.map((m) => {
@@ -1025,56 +1173,15 @@
       }).join("");
     }
 
-    // 2. Saved Highlights (Bookmarked Concept Breakdowns, Takeaways & Prompts)
-    const savedBlock = document.getElementById("cSavedBlock");
-    const savedHost = document.getElementById("cSavedList");
-    const savedCountBadge = document.getElementById("cSavedCountBadge");
-    const bookmarks = getBookmarks();
-    if (savedCountBadge) savedCountBadge.textContent = `${bookmarks.length} SAVED`;
-    if (savedBlock) savedBlock.classList.toggle("is-empty", bookmarks.length === 0);
-    if (savedHost) {
-      if (bookmarks.length === 0) {
-        savedHost.innerHTML = `
-          <div class="compass-saved-empty">
-            No highlights pinned yet. Tap the bookmark icon on any Concept Breakdown card, One Line to Keep, or chapter prompt to keep it here.
-          </div>
-        `;
-      } else {
-        const typeLabelMap = {
-          decode: "CONCEPT BREAKDOWN",
-          takeaway: "ONE LINE TO KEEP",
-          prompt: "CHAPTER PROMPT",
-        };
-        savedHost.innerHTML = bookmarks.map((b) => {
-          const typeLabel = typeLabelMap[b.type] || "HIGHLIGHT";
-          const sectionKey = b.type === "prompt" ? "reflection" : (b.type === "decode" ? "decode" : "takeaway");
-          const rowsHtml = Array.isArray(b.rows) && b.rows.length > 0
-            ? `<div class="compass-saved-rows">${b.rows.map((r) => `<div class="compass-saved-row"><strong>${escapeHtml(r.term)}:</strong> ${escapeHtml(r.meaning)}</div>`).join("")}</div>`
-            : `<p class="compass-saved-text">${escapeHtml(b.text || "")}</p>`;
-          return `
-            <div class="compass-saved-card" data-saved-id="${escapeHtml(b.id)}">
-              <div class="compass-saved-head mono">
-                <span class="compass-saved-tag">MOD. 0${b.modNum} · ${typeLabel}</span>
-                <div class="compass-saved-actions no-print">
-                  <button type="button" class="compass-jump-btn mono" data-jump-bookmark="${b.modNum}:${sectionKey}">OPEN CH. 0${b.modNum} →</button>
-                  <button type="button" class="compass-remove-btn mono" data-remove-bookmark="${escapeHtml(b.id)}" aria-label="Remove ${escapeHtml(b.title)} from Saved Highlights">REMOVE ✕</button>
-                </div>
-              </div>
-              <div class="compass-saved-title">${escapeHtml(b.title)}</div>
-              ${b.subtitle ? `<p class="compass-saved-sub">${escapeHtml(b.subtitle)}</p>` : ""}
-              ${rowsHtml}
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-    // 3. Reflections across all 9 chapters
+    // 5. Reflections across all 9 chapters (omitted cleanly in print if none written!)
+    const refBlock = document.getElementById("cReflectionsBlock");
     const refHost = document.getElementById("cReflectionsList");
     if (refHost) {
+      let anyWritten = false;
       refHost.innerHTML = MODULES.map((m) => {
         const prompt = m.track[state.track].reflect;
         const answer = (safeRead(`${STORAGE.reflectPrefix}${m.num}_${state.track}`) || "").trim();
+        if (answer) anyWritten = true;
         return `
           <div class="compass-ref-item ${answer ? "" : "is-empty"}">
             <div class="compass-ref-head mono">
@@ -1088,9 +1195,10 @@
           </div>
         `;
       }).join("");
+      if (refBlock) refBlock.classList.toggle("is-empty", !anyWritten);
     }
 
-    // 3. Four Next Steps
+    // 6. Four Next Steps
     const nextHost = document.getElementById("cNextStepsList");
     if (nextHost) {
       nextHost.innerHTML = COURSE.nextSteps.map((ns, idx) => `
@@ -1104,73 +1212,185 @@
     // Footnote
     const foot = document.getElementById("cFootnote");
     if (foot) {
-      foot.textContent = `${COURSE.notAPsak} · Saved privately in this browser — bring a printed copy to a trusted mentor, therapist, or rav.`;
+      foot.textContent = `${COURSE.notAPsak} · buildingforever.org`;
     }
   }
 
   function buildCompassExportText() {
     const doneSet = getCompletedSet();
     const trackLabel = state.track === "women" ? "Young Woman Track" : "Young Man Track";
+    const cs = COURSE.claritySheet;
     const lines = [
-      "MY BUILDING FOREVER COMPASS",
+      "BUILDING FOREVER — CLARITY SHEET",
       `${trackLabel} · ${doneSet.size} / ${TOTAL_MODS} Chapters Complete`,
       "==================================================",
       "",
-      "01. GUT-CHECK SHIFTS (BEFORE -> NOW)",
     ];
 
-    const logged = MODULES.filter((m) =>
-      safeRead(`${STORAGE.gutBeforePrefix}${m.num}_${state.track}`) !== null ||
-      safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`) !== null
-    );
-    const showMods = logged.length > 0 ? logged : [MODULES[0], MODULES[3], MODULES[4], MODULES[7], MODULES[8]];
-    showMods.forEach((m) => {
-      const bRaw = safeRead(`${STORAGE.gutBeforePrefix}${m.num}_${state.track}`);
-      const aRaw = safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`);
-      const status = aRaw === null && bRaw === null
-        ? "Not logged yet"
-        : (aRaw === null ? `Before ${bRaw}%` : `Before ${bRaw ?? 50}% -> Now ${aRaw}%`);
-      lines.push(`- Ch. 0${m.num} (${m.gutCheck.shortTitle}): ${status}`);
-    });
+    if (cs) {
+      lines.push(cs.anchorsTitle);
+      cs.anchors.forEach((a) => {
+        lines.push(`${a.num}. ${a.head}`);
+        lines.push(`   ${a.body}`);
+      });
+      lines.push("");
+    }
 
-    lines.push("", "02. SAVED HIGHLIGHTS");
     const bookmarks = getBookmarks();
-    if (bookmarks.length === 0) {
-      lines.push("- None saved yet.");
-    } else {
+    if (bookmarks.length > 0) {
+      lines.push(`SAVED HIGHLIGHTS (${bookmarks.length})`);
       bookmarks.forEach((b) => {
         lines.push(`- [Ch. 0${b.modNum}] ${b.title}`);
-        if (b.subtitle) lines.push(`  ${b.subtitle}`);
         if (Array.isArray(b.rows) && b.rows.length > 0) {
           b.rows.forEach((r) => lines.push(`  • ${r.term}: ${r.meaning}`));
         } else if (b.text) {
-          lines.push(`  "${b.text}"`);
+          lines.push(`  ${b.text}`);
         }
       });
+      lines.push("");
     }
 
-    lines.push("", "03. MY WRITTEN REFLECTIONS");
-    let anyRef = false;
-    MODULES.forEach((m) => {
-      const ans = (safeRead(`${STORAGE.reflectPrefix}${m.num}_${state.track}`) || "").trim();
-      if (ans) {
-        anyRef = true;
-        lines.push(`- Ch. 0${m.num} (${m.short}): ${m.track[state.track].reflect}`);
-        lines.push(`  ${ans}`);
-      }
-    });
-    if (!anyRef) lines.push("- No written reflections saved yet.");
+    if (cs) {
+      lines.push("WHEN YOU'RE STUCK ON DATE 4 — OR ENGAGED");
+      cs.groundCheck.forEach((item, idx) => {
+        lines.push(`0${idx + 1}. ${item.q}`);
+        lines.push(`   ${item.a}`);
+      });
+      lines.push("");
+    }
 
-    lines.push("", "04. FOUR NEXT STEPS AFTER THE COURSE");
-    COURSE.nextSteps.forEach((ns, idx) => {
-      lines.push(`${idx + 1}. ${ns.title} — ${ns.detail}`);
-    });
+    const written = MODULES.map((m) => ({
+      m,
+      answer: (safeRead(`${STORAGE.reflectPrefix}${m.num}_${state.track}`) || "").trim(),
+    })).filter((x) => x.answer);
+    if (written.length > 0) {
+      lines.push("MY WRITTEN NOTES");
+      written.forEach(({ m, answer }) => {
+        lines.push(`- Ch. 0${m.num} (${m.short}): ${answer}`);
+      });
+      lines.push("");
+    }
+
+    lines.push("--------------------------------------------------");
+    lines.push(`${COURSE.notAPsak} · buildingforever.org`);
     return lines.join("\n");
   }
 
   // --------------------------------------------------------------------------
-  // EVENT WIRING & INITIALIZATION
+  // SCREEN 06 — SEARCHABLE "REAL SITUATIONS" Q&A LIBRARY (36 VETTED SCENARIOS)
   // --------------------------------------------------------------------------
+  function renderSituations() {
+    const stages = COURSE.situationStages || [];
+    const allItems = COURSE.realSituations || [];
+    const tabsHost = document.getElementById("sitStageTabs");
+    const listHost = document.getElementById("sitList");
+    const emptyEl = document.getElementById("sitEmpty");
+    const countEl = document.getElementById("sitResultCount");
+    const clearBtn = document.getElementById("sitClearBtn");
+    const searchInput = document.getElementById("sitSearchInput");
+
+    if (searchInput && searchInput.value !== state.sitQuery) {
+      searchInput.value = state.sitQuery;
+    }
+    if (clearBtn) {
+      clearBtn.hidden = !state.sitQuery.trim();
+    }
+
+    if (tabsHost) {
+      tabsHost.innerHTML = stages.map((st) => {
+        const active = st.id === state.sitStage;
+        return `
+          <button
+            type="button"
+            class="sit-stage-tab mono ${active ? "is-active" : ""}"
+            data-sit-stage="${escapeHtml(st.id)}"
+            role="tab"
+            aria-selected="${active ? "true" : "false"}"
+          >${escapeHtml(st.label)}</button>
+        `;
+      }).join("");
+    }
+
+    const q = state.sitQuery.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+    let filtered = allItems.filter((item) => {
+      if (state.sitStage !== "all" && item.stage !== state.sitStage) return false;
+      if (tokens.length === 0) return true;
+      const haystack = [
+        item.question,
+        item.stageLabel,
+        item.sourceNote || "",
+        (item.tags || []).join(" "),
+        (item.answer || []).join(" "),
+      ].join(" ").toLowerCase();
+      return tokens.every((tok) => haystack.includes(tok));
+    });
+
+    // Surface Benji's flagship scenario first when visible!
+    filtered = filtered.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+    if (countEl) {
+      countEl.textContent = q
+        ? `${filtered.length} MATCH${filtered.length === 1 ? "" : "ES"} FOR “${state.sitQuery.trim().toUpperCase()}”`
+        : `${filtered.length} SITUATION${filtered.length === 1 ? "" : "S"}`;
+    }
+
+    if (emptyEl) emptyEl.hidden = filtered.length > 0;
+    if (!listHost) return;
+
+    if (filtered.length === 0) {
+      listHost.innerHTML = "";
+      return;
+    }
+
+    const autoExpand = tokens.length > 0;
+
+    listHost.innerHTML = filtered.map((item) => {
+      const isOpen = autoExpand || state.sitOpenIds.has(item.id);
+      const saved = isBookmarked(item.id);
+      return `
+        <article class="sit-item ${isOpen ? "is-open" : ""} ${item.featured ? "is-featured" : ""}" data-sit-id="${escapeHtml(item.id)}">
+          <button
+            type="button"
+            class="sit-item-trigger"
+            data-sit-toggle="${escapeHtml(item.id)}"
+            aria-expanded="${isOpen ? "true" : "false"}"
+          >
+            <span class="sit-item-head">
+              <span class="mono sit-item-meta">
+                ${item.featured ? '<span class="sit-featured-mark">MOST ASKED · </span>' : ""}${escapeHtml(item.stageLabel.toUpperCase())} · CH. 0${item.moduleNum}
+              </span>
+              <span class="sit-item-q">${escapeHtml(item.question)}</span>
+            </span>
+            <span class="sit-item-plus mono" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+          </button>
+          <div class="sit-item-body" ${isOpen ? "" : "hidden"}>
+            <div class="sit-answer-prose">
+              ${item.answer.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            </div>
+            <div class="sit-item-foot">
+              <span class="mono sit-source-note">${escapeHtml(item.sourceNote || `Ch. 0${item.moduleNum}`)}</span>
+              <div class="sit-item-actions">
+                <button
+                  type="button"
+                  class="sit-pin-btn mono ${saved ? "is-saved" : ""}"
+                  data-bookmark-sit="${escapeHtml(item.id)}"
+                  aria-pressed="${saved ? "true" : "false"}"
+                >${saved ? "Saved ✓" : "Save to Clarity Sheet"}</button>
+                <button
+                  type="button"
+                  class="sit-chapter-btn mono"
+                  data-mod-open="${item.moduleNum}"
+                >Read Ch. 0${item.moduleNum} →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
   function init() {
     document.addEventListener("click", (e) => {
       // Brand home resets reflection anchor so clicking logo goes cleanly to Cover
@@ -1242,6 +1462,81 @@
         if (removeBookmarkById(removeBmBtn.dataset.removeBookmark)) {
           renderCompass();
         }
+        return;
+      }
+
+      // 1-Tap Bookmark on Mind-vs-Heart Spectrum Card (M8)
+      const bmSpecBtn = e.target.closest("[data-bookmark-spectrum]");
+      if (bmSpecBtn) {
+        const modNum = Number(bmSpecBtn.dataset.bookmarkSpectrum);
+        const mod = MODULES[modNum - 1];
+        if (mod && mod.spectrum) {
+          const sp = mod.spectrum;
+          const res = toggleBookmark({
+            id: sp.id,
+            type: "spectrum",
+            modNum: mod.num,
+            modShort: mod.short,
+            title: sp.title,
+            subtitle: "Meshichas halev is a range, not an on/off switch.",
+            rows: sp.cases.map((c) => ({ term: c.label.replace(/^\d+\s*·\s*/, ""), meaning: c.read })),
+          });
+          if (res.ok) {
+            syncBookmarkButton(bmSpecBtn, res.saved, sp.title);
+          }
+        }
+        return;
+      }
+
+      // Real Situations: stage filter tab
+      const sitStageBtn = e.target.closest("[data-sit-stage]");
+      if (sitStageBtn) {
+        state.sitStage = sitStageBtn.dataset.sitStage;
+        renderSituations();
+        return;
+      }
+
+      // Real Situations: expand/collapse card
+      const sitToggleBtn = e.target.closest("[data-sit-toggle]");
+      if (sitToggleBtn) {
+        const id = sitToggleBtn.dataset.sitToggle;
+        if (state.sitOpenIds.has(id)) {
+          state.sitOpenIds.delete(id);
+        } else {
+          state.sitOpenIds.add(id);
+        }
+        renderSituations();
+        return;
+      }
+
+      // Real Situations: save to Clarity Sheet
+      const bmSitBtn = e.target.closest("[data-bookmark-sit]");
+      if (bmSitBtn) {
+        const id = bmSitBtn.dataset.bookmarkSit;
+        const item = (COURSE.realSituations || []).find((x) => x.id === id);
+        if (item) {
+          const res = toggleBookmark({
+            id: item.id,
+            type: "situation",
+            modNum: item.moduleNum,
+            modShort: item.stageLabel,
+            title: item.question,
+            subtitle: item.sourceNote || "",
+            text: item.answer.join(" "),
+          }, "sitBookmarkErrorBanner");
+          if (res.ok) {
+            renderSituations();
+          }
+        }
+        return;
+      }
+
+      // Real Situations: suggested search pill
+      const sitSuggestBtn = e.target.closest("[data-sit-term]");
+      if (sitSuggestBtn) {
+        state.sitStage = "all";
+        state.sitQuery = sitSuggestBtn.dataset.sitTerm || "";
+        renderSituations();
         return;
       }
 
@@ -1584,9 +1879,30 @@
     updateKinetic(0);
     updateProgressUI();
 
-    // Honor URL hash (#s1..#s5) OR restore directly to exact Track + Module + Reflection if closed mid-reflection!
-    const hashMatch = (window.location.hash || "").match(/^#s([1-5])$/);
-    let initialScreen = hashMatch ? Number(hashMatch[1]) : 1;
+    // Real Situations live search & quick jump
+    const sitInput = document.getElementById("sitSearchInput");
+    if (sitInput) {
+      sitInput.addEventListener("input", () => {
+        state.sitQuery = sitInput.value;
+        renderSituations();
+      });
+    }
+    document.getElementById("sitClearBtn")?.addEventListener("click", () => {
+      state.sitQuery = "";
+      renderSituations();
+      if (sitInput) sitInput.focus();
+    });
+    document.getElementById("sitQuickColdFeet")?.addEventListener("click", () => {
+      state.sitStage = "engaged";
+      state.sitQuery = "cold feet";
+      state.sitOpenIds.add("sit-24");
+      renderSituations();
+    });
+
+    // Honor URL hash (#s1..#s6 or #situations) OR restore directly to exact Track + Module + Reflection
+    const rawHash = window.location.hash || "";
+    const hashMatch = rawHash.match(/^#s([1-6])$/);
+    let initialScreen = rawHash === "#situations" ? 6 : (hashMatch ? Number(hashMatch[1]) : 1);
     if (!hashMatch && state.lastSection === "reflection") {
       initialScreen = 4;
     }
