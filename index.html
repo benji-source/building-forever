@@ -77,7 +77,11 @@
           </button>
           <button type="button" class="placard-nav-btn" data-goto="5">
             <span class="mono">05</span>
-            <span>My Compass</span>
+            <span>Clarity &amp; Compass</span>
+          </button>
+          <button type="button" class="placard-nav-btn" data-goto="6">
+            <span class="mono">06</span>
+            <span>Real Situations (36)</span>
           </button>
         </nav>
       </div>
@@ -122,7 +126,7 @@
               <span class="pill-dot" aria-hidden="true"></span>
               <span id="mastheadTrackLabel">MEN</span>
             </button>
-            <span class="step-counter mono" id="topCounter">01 / 05</span>
+            <span class="step-counter mono" id="topCounter">01 / 06</span>
           </div>
         </header>
 
@@ -130,7 +134,11 @@
         <div class="course-progress-strip no-print" aria-label="Course completion progress">
           <div class="cps-meta mono">
             <span id="cpsLabel">0 / 9 CHAPTERS · ~6–8 MIN EACH</span>
-            <button type="button" class="cps-compass-link mono" data-goto="5">MY COMPASS ↗</button>
+            <span class="cps-links">
+              <button type="button" class="cps-compass-link mono" data-goto="6">SITUATIONS ↗</button>
+              <span class="cps-sep" aria-hidden="true">·</span>
+              <button type="button" class="cps-compass-link mono" data-goto="5">COMPASS ↗</button>
+            </span>
           </div>
           <div class="progress-rail">
             <div class="progress-fill" id="cpsFill" style="width:0%"></div>
@@ -452,6 +460,9 @@
                 <div id="rTrackCalloutBody"></div>
               </div>
 
+              <!-- Mind vs. Heart Spectrum (Module 8 — Five Ways Dating Feels + Meshichas HaLev) -->
+              <section class="spectrum-section" id="rSpectrumSection" hidden aria-label="Mind and heart dating spectrum"></section>
+
               <!-- Concept Breakdown (“Decode”) Card (Palette I, 1-tap Bookmark) -->
               <section class="decode-section" id="rDecodeSection" hidden aria-label="Concept breakdown"></section>
 
@@ -531,6 +542,12 @@
               <!-- Truthful Bookmark Storage Error Banner (shown ONLY on storage failure) -->
               <div class="bookmark-error-banner no-print" id="rBookmarkErrorBanner" role="alert" aria-live="assertive" hidden></div>
 
+              <!-- Subtle Real Situations Bridge -->
+              <div class="reader-sit-bridge no-print">
+                <span class="reader-sit-copy">Dealing with a specific dating or engagement question right now?</span>
+                <button type="button" class="reader-sit-btn mono" data-goto="6">Search 36 Real Situations →</button>
+              </div>
+
               <!-- THUMB-ZONE MODULE NAVIGATION BAR (< Prev · [✓ Got it] · Next >) -->
               <div class="reader-continue-bar thumb-nav-bar no-print" role="group" aria-label="Chapter navigation and completion">
                 <button type="button" class="btn-thumb-edge mono" id="rPrevModBtn" aria-label="Previous chapter">
@@ -550,71 +567,145 @@
           </section>
 
           <!-- ============================================================
-               SCREEN 05 — MY BUILDING FOREVER COMPASS (PRINTABLE 1-PAGE FINALE)
+               SCREEN 05 — MY COMPASS & PRINTABLE CLARITY SHEET PDF
                ============================================================ -->
-          <section class="screen" id="screen-5" data-screen="5" aria-label="My Building Forever Compass">
+          <section class="screen" id="screen-5" data-screen="5" aria-label="My Building Forever Compass and Clarity Sheet">
             <div class="compass-sheet" id="compassSheet">
-              <header class="compass-header">
-                <div>
-                  <div class="mono eyebrow">PERSONAL KEEPSAKE · PRIVATE TO THIS BROWSER</div>
-                  <h2 class="screen-title">My Building Forever <span class="serif-italic">Compass</span></h2>
+              <header class="compass-header clarity-header">
+                <div class="clarity-header-top">
+                  <div class="mono eyebrow">BUILDING FOREVER · CLARITY SHEET</div>
+                  <div class="compass-meta-badges mono no-print">
+                    <span class="badge-outline" id="cTrackBadge">YOUNG MAN TRACK</span>
+                    <span class="badge-vermilion" id="cProgressBadge">0 / 9 COMPLETE</span>
+                  </div>
                 </div>
-                <div class="compass-meta-badges mono">
-                  <span class="badge-outline" id="cTrackBadge">YOUNG MAN TRACK</span>
-                  <span class="badge-vermilion" id="cProgressBadge">0 / 9 COMPLETE</span>
-                </div>
+                <h2 class="screen-title clarity-title" id="cClarityTitle">What to Remember When Dating Feels Loud</h2>
+                <p class="clarity-subtitle" id="cClaritySubtitle"></p>
               </header>
 
-              <p class="compass-intro" id="cEpilogueIntro"></p>
+              <p class="compass-intro no-print" id="cEpilogueIntro"></p>
 
               <div class="compass-actions no-print">
                 <button type="button" class="btn-primary" id="cPrintBtn">
-                  <span>Print / Save 1-Page PDF</span>
+                  <span>Print / Save Clarity PDF</span>
                   <span class="btn-arrow mono" aria-hidden="true">⎙</span>
                 </button>
-                <button type="button" class="btn-secondary compass-copy-btn" id="cCopyBtn">
-                  <span id="cCopyLabel">Copy Full Summary</span>
-                  <span class="mono" aria-hidden="true">⎘</span>
-                </button>
-                <button type="button" class="btn-ghost mono" data-goto="3">Back to 9 chapters</button>
+                <div class="compass-actions-row">
+                  <button type="button" class="btn-secondary compass-copy-btn" id="cCopyBtn">
+                    <span id="cCopyLabel">Copy Full Summary</span>
+                    <span class="mono" aria-hidden="true">⎘</span>
+                  </button>
+                  <button type="button" class="btn-ghost mono" data-goto="6">36 Real Situations →</button>
+                </div>
               </div>
 
-              <!-- Section 1: Gut-Check Before -> After Belief Shifts -->
-              <section class="compass-block" aria-label="Before and after belief shifts">
+              <!-- Section 1: Five Core Anchor Truths (Always complete — zero personality boxes) -->
+              <section class="compass-block clarity-anchors-block" aria-label="Five core truths worth remembering">
                 <div class="compass-block-head">
-                  <span class="mono">01 · MY GUT-CHECK SHIFTS (BEFORE → NOW)</span>
+                  <span class="mono" id="cAnchorsHead">01 · FIVE THINGS WORTH REMEMBERING</span>
                 </div>
-                <div id="cShiftsList" class="compass-shifts-list"></div>
+                <ol id="cAnchorsList" class="clarity-anchors-list"></ol>
               </section>
 
-              <!-- Section 2: Saved Highlights (Bookmarked Concept Cards, Takeaways & Prompts) -->
+              <!-- Section 2: Saved Highlights (Bookmarked Concept Cards, Takeaways & Real Situations) -->
               <section class="compass-block" id="cSavedBlock" aria-label="Saved highlights">
                 <div class="compass-block-head compass-block-head-flex">
-                  <span class="mono">02 · SAVED HIGHLIGHTS</span>
-                  <span class="mono compass-saved-count" id="cSavedCountBadge">0 SAVED</span>
+                  <span class="mono">02 · YOUR SAVED HIGHLIGHTS</span>
+                  <span class="mono compass-saved-count no-print" id="cSavedCountBadge">0 SAVED</span>
                 </div>
                 <div class="bookmark-error-banner no-print" id="cBookmarkErrorBanner" role="alert" aria-live="assertive" hidden></div>
                 <div id="cSavedList" class="compass-saved-list"></div>
               </section>
 
-              <!-- Section 3: Personal Written Reflections across Modules 1-9 -->
-              <section class="compass-block" aria-label="Your written reflections">
+              <!-- Section 3: Calm Ground Check ("When you're stuck on Date 4 or engaged") -->
+              <section class="compass-block clarity-ground-block" aria-label="Ground check when stuck">
                 <div class="compass-block-head">
-                  <span class="mono">03 · MY WRITTEN REFLECTIONS (CHAPTERS 1–9)</span>
+                  <span class="mono" id="cGroundHead">03 · WHEN YOU’RE STUCK ON DATE 4 — OR ENGAGED</span>
+                </div>
+                <p class="clarity-ground-intro" id="cGroundIntro"></p>
+                <div id="cGroundCheckList" class="clarity-ground-list"></div>
+              </section>
+
+              <!-- Section 4: Gut-Check Before -> After Belief Shifts (hidden in print if unlogged) -->
+              <section class="compass-block" id="cShiftsBlock" aria-label="Before and after belief shifts">
+                <div class="compass-block-head">
+                  <span class="mono">04 · YOUR GUT-CHECK SHIFTS (BEFORE → NOW)</span>
+                </div>
+                <div id="cShiftsList" class="compass-shifts-list"></div>
+              </section>
+
+              <!-- Section 5: Personal Written Reflections across Modules 1-9 (hidden in print if empty) -->
+              <section class="compass-block" id="cReflectionsBlock" aria-label="Your written reflections">
+                <div class="compass-block-head">
+                  <span class="mono">05 · YOUR WRITTEN NOTES (CHAPTERS 1–9)</span>
                 </div>
                 <div id="cReflectionsList" class="compass-reflections-list"></div>
               </section>
 
-              <!-- Section 4: Grounded Next Steps -->
+              <!-- Section 6: Grounded Next Steps -->
               <section class="compass-block" aria-label="Grounded next steps">
                 <div class="compass-block-head">
-                  <span class="mono">04 · FOUR NEXT STEPS AFTER THE COURSE</span>
+                  <span class="mono">06 · FOUR NEXT STEPS AFTER THE COURSE</span>
                 </div>
                 <div id="cNextStepsList" class="compass-next-grid"></div>
               </section>
 
-                          <p class="colophon-note">Grounded in Torah, Chazal, and the guidance of our sages and Rabbanim — alongside trusted voices and relationship clinicians in our community, including Rabbi Dr. Abraham Twerski, Rabbi Lord Jonathan Sacks, Rabbi Eliyahu Dessler, Rabbi Manis Friedman, and clinical relationship research.</p>
+              <p class="colophon-note">Grounded in Torah, Chazal, and the guidance of our sages and Rabbanim — alongside trusted voices and relationship clinicians in our community, including Rabbi Dr. Abraham Twerski, Dr. Meir Wikler, Mordechai Weinberger, Rabbi Aaron Laine, Rabbi Eliyahu Dessler, Rabbi Lord Jonathan Sacks, and clinical relationship research.</p>
               <footer class="compass-footnote mono" id="cFootnote"></footer>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 06 — SEARCHABLE "REAL SITUATIONS" Q&A LIBRARY (36 VETTED)
+               ============================================================ -->
+          <section class="screen" id="screen-6" data-screen="6" aria-label="Real Situations searchable Q&A library">
+            <div class="situations-view">
+              <header class="situations-header">
+                <div class="mono eyebrow">REAL SITUATIONS · 36 VETTED ANSWERS</div>
+                <h2 class="screen-title">Questions people actually ask <span class="serif-italic">when it’s real</span></h2>
+                <p class="situations-lead">No chatbot guessing. Plain answers grounded in the course, Torah sources, and clinical experience — searchable by whatever you’re sitting with tonight.</p>
+              </header>
+
+              <div class="sit-search-bar" role="search">
+                <label for="sitSearchInput" class="sr-only">Search 36 real dating and engagement situations</label>
+                <input
+                  type="search"
+                  id="sitSearchInput"
+                  class="sit-search-input"
+                  placeholder="Search: cold feet, no spark, looks, parents, quiet, engaged…"
+                  autocomplete="off"
+                />
+                <button type="button" class="sit-clear-btn mono" id="sitClearBtn" hidden aria-label="Clear search">Clear</button>
+              </div>
+
+              <div class="sit-stage-tabs" id="sitStageTabs" role="tablist" aria-label="Filter by dating stage"></div>
+
+              <div class="sit-meta-bar mono">
+                <span id="sitResultCount">36 SITUATIONS</span>
+                <button type="button" class="sit-quick-jump mono" id="sitQuickColdFeet">Jump to: Engaged &amp; cold feet →</button>
+              </div>
+
+              <div class="bookmark-error-banner no-print" id="sitBookmarkErrorBanner" role="alert" aria-live="assertive" hidden></div>
+
+              <div class="sit-list" id="sitList"></div>
+
+              <div class="sit-empty" id="sitEmpty" hidden>
+                <p class="sit-empty-title">No exact match for that phrase.</p>
+                <p class="sit-empty-copy">Try one of these common words, or browse by stage above:</p>
+                <div class="sit-suggest-row" id="sitSuggestRow">
+                  <button type="button" class="sit-suggest-btn mono" data-sit-term="cold feet">cold feet</button>
+                  <button type="button" class="sit-suggest-btn mono" data-sit-term="no spark">no spark</button>
+                  <button type="button" class="sit-suggest-btn mono" data-sit-term="looks">looks</button>
+                  <button type="button" class="sit-suggest-btn mono" data-sit-term="parents">parents</button>
+                  <button type="button" class="sit-suggest-btn mono" data-sit-term="red flag">red flag</button>
+                </div>
+                <p class="sit-empty-note">For a personal situation that doesn’t fit neatly on a screen, bring it to one grounded person who knows you — a mashpia, rav, or clinician.</p>
+              </div>
+
+              <footer class="sit-footer-note">
+                <p>Not a psak and not personal counseling. Practical halacha questions belong with a rav; personal discernment belongs with someone who actually knows you.</p>
+                <button type="button" class="btn-ghost mono" data-goto="5">Open My Clarity Sheet →</button>
+              </footer>
             </div>
           </section>
 
@@ -643,6 +734,10 @@
             <button type="button" class="step-seg" data-goto="5" role="tab" aria-selected="false">
               <span class="mono">05</span>
               <span class="seg-lbl">Compass</span>
+            </button>
+            <button type="button" class="step-seg" data-goto="6" role="tab" aria-selected="false">
+              <span class="mono">06</span>
+              <span class="seg-lbl">Q&amp;A</span>
             </button>
           </div>
           <button type="button" class="step-arrow-btn mono" id="nextScreenBtn" aria-label="Next screen">→</button>
