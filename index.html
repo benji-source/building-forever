@@ -376,6 +376,20 @@
                SCREEN 04 — INTERACTIVE CHAPTER READER (ALL 9 CHAPTERS)
                ============================================================ -->
           <section class="screen" id="screen-4" data-screen="4" aria-label="Interactive chapter reader">
+            <!-- Segmented 9-Chapter Top Progress Dashes -->
+            <div class="reader-dash-bar no-print" id="readerDashBar">
+              <div class="reader-dash-meta mono">
+                <span id="rDashPos">CH. 01 OF 09</span>
+                <span class="reader-dash-right">
+                  <span id="rDashDone">0 / 9 DONE</span>
+                  <button type="button" class="dash-saved-pill mono" id="rDashSavedBtn" hidden>
+                    <span aria-hidden="true">★</span> <span id="rDashSavedCount">0</span> SAVED
+                  </button>
+                </span>
+              </div>
+              <div class="reader-dashes" id="rProgressDashes" role="navigation" aria-label="Chapter progress"></div>
+            </div>
+
             <!-- Compact 9-Chapter Pill Strip -->
             <nav class="chapter-strip no-print" id="chapterStrip" aria-label="Switch chapter 1 through 9"></nav>
 
@@ -426,6 +440,9 @@
                 <div id="rTrackCalloutBody"></div>
               </div>
 
+              <!-- Concept Breakdown (“Decode”) Card (Palette I, 1-tap Bookmark) -->
+              <section class="decode-section" id="rDecodeSection" hidden aria-label="Concept breakdown"></section>
+
               <!-- Interactive Tap-to-Flip Myth Cards (ALL myths for this module + track) -->
               <section class="myths-section" aria-label="Common myths tap to flip">
                 <div class="section-label-row">
@@ -453,7 +470,12 @@
               <section class="reflection-box" id="rReflectionBox" aria-label="Quiet reflection">
                 <div class="reflection-head">
                   <span class="mono">BEAT 04 · QUIET REFLECTION</span>
-                  <span class="mono save-status" id="rSaveStatus" role="status" aria-live="polite">NOT SAVED YET</span>
+                  <div class="reflection-head-right">
+                    <span class="mono save-status" id="rSaveStatus" role="status" aria-live="polite">NOT SAVED YET</span>
+                    <button type="button" class="bookmark-btn bookmark-btn-light no-print" id="rBookmarkPromptBtn" aria-pressed="false" aria-label="Save this prompt to My Compass" title="Pin prompt to My Compass">
+                      <svg class="bookmark-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 3.25A1.25 1.25 0 0 1 6.25 2h7.5A1.25 1.25 0 0 1 15 3.25v14.1a.5.5 0 0 1-.8.4L10 14.55l-4.2 3.2a.5.5 0 0 1-.8-.4V3.25Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <label class="reflection-prompt" for="rReflectionInput" id="rReflectionPrompt"></label>
                 <textarea id="rReflectionInput" rows="4" placeholder="Write a few honest lines for yourself..."></textarea>
@@ -485,16 +507,31 @@
 
               <!-- KEY POINTS & TAKEAWAY -->
               <div class="takeaway-bar">
-                <span class="mono takeaway-kicker">ONE LINE TO KEEP</span>
+                <div class="takeaway-head">
+                  <span class="mono takeaway-kicker">ONE LINE TO KEEP</span>
+                  <button type="button" class="bookmark-btn bookmark-btn-dark no-print" id="rBookmarkTakeawayBtn" aria-pressed="false" aria-label="Save this takeaway to My Compass" title="Pin takeaway to My Compass">
+                    <svg class="bookmark-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 3.25A1.25 1.25 0 0 1 6.25 2h7.5A1.25 1.25 0 0 1 15 3.25v14.1a.5.5 0 0 1-.8.4L10 14.55l-4.2 3.2a.5.5 0 0 1-.8-.4V3.25Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
                 <p class="takeaway-line" id="rTakeaway"></p>
               </div>
 
-              <!-- ORDINARY CONTINUE PATH CTA -->
-              <div class="reader-continue-bar no-print">
-                <button type="button" class="btn-secondary mono" id="rPrevModBtn">← PREV</button>
-                <button type="button" class="btn-primary reader-next-btn" id="rNextModBtn">
-                  <span id="rNextModLabel">Mark Complete &amp; Continue to Module 02</span>
-                  <span class="btn-arrow mono" aria-hidden="true">→</span>
+              <!-- Truthful Bookmark Storage Error Banner (shown ONLY on storage failure) -->
+              <div class="bookmark-error-banner no-print" id="rBookmarkErrorBanner" role="alert" aria-live="assertive" hidden></div>
+
+              <!-- THUMB-ZONE MODULE NAVIGATION BAR (< Prev · [✓ Got it] · Next >) -->
+              <div class="reader-continue-bar thumb-nav-bar no-print" role="group" aria-label="Chapter navigation and completion">
+                <button type="button" class="btn-thumb-edge mono" id="rPrevModBtn" aria-label="Previous chapter">
+                  <span class="thumb-chev" aria-hidden="true">‹</span>
+                  <span class="thumb-edge-lbl">Prev</span>
+                </button>
+                <button type="button" class="btn-got-it" id="rGotItBtn" aria-pressed="false">
+                  <span class="got-it-check" aria-hidden="true">✓</span>
+                  <span id="rGotItLabel">Got it</span>
+                </button>
+                <button type="button" class="btn-thumb-edge mono" id="rNextModBtn" aria-label="Next chapter">
+                  <span class="thumb-edge-lbl" id="rNextEdgeLabel">Next</span>
+                  <span class="thumb-chev" aria-hidden="true">›</span>
                 </button>
               </div>
             </article>
@@ -523,6 +560,10 @@
                   <span>Print / Save 1-Page PDF</span>
                   <span class="btn-arrow mono" aria-hidden="true">⎙</span>
                 </button>
+                <button type="button" class="btn-secondary compass-copy-btn" id="cCopyBtn">
+                  <span id="cCopyLabel">Copy Full Summary</span>
+                  <span class="mono" aria-hidden="true">⎘</span>
+                </button>
                 <button type="button" class="btn-ghost mono" data-goto="3">Back to 9 chapters</button>
               </div>
 
@@ -534,18 +575,28 @@
                 <div id="cShiftsList" class="compass-shifts-list"></div>
               </section>
 
-              <!-- Section 2: Personal Written Reflections across Modules 1-9 -->
+              <!-- Section 2: Saved Highlights (Bookmarked Concept Cards, Takeaways & Prompts) -->
+              <section class="compass-block" id="cSavedBlock" aria-label="Saved highlights">
+                <div class="compass-block-head compass-block-head-flex">
+                  <span class="mono">02 · SAVED HIGHLIGHTS</span>
+                  <span class="mono compass-saved-count" id="cSavedCountBadge">0 SAVED</span>
+                </div>
+                <div class="bookmark-error-banner no-print" id="cBookmarkErrorBanner" role="alert" aria-live="assertive" hidden></div>
+                <div id="cSavedList" class="compass-saved-list"></div>
+              </section>
+
+              <!-- Section 3: Personal Written Reflections across Modules 1-9 -->
               <section class="compass-block" aria-label="Your written reflections">
                 <div class="compass-block-head">
-                  <span class="mono">02 · MY WRITTEN REFLECTIONS (CHAPTERS 1–9)</span>
+                  <span class="mono">03 · MY WRITTEN REFLECTIONS (CHAPTERS 1–9)</span>
                 </div>
                 <div id="cReflectionsList" class="compass-reflections-list"></div>
               </section>
 
-              <!-- Section 3: Grounded Next Steps -->
+              <!-- Section 4: Grounded Next Steps -->
               <section class="compass-block" aria-label="Grounded next steps">
                 <div class="compass-block-head">
-                  <span class="mono">03 · FOUR NEXT STEPS AFTER THE COURSE</span>
+                  <span class="mono">04 · FOUR NEXT STEPS AFTER THE COURSE</span>
                 </div>
                 <div id="cNextStepsList" class="compass-next-grid"></div>
               </section>

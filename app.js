@@ -26,6 +26,7 @@
     gutAfterPrefix: "bf_full_v1_gut_after_",
     completedPrefix: "bf_full_v1_completed_",
     flagsPrefix: "bf_full_v1_flags_",
+    bookmarksPrefix: "bf_full_v1_bookmarks_",
   };
 
   // --------------------------------------------------------------------------
@@ -119,6 +120,110 @@
     safeWrite(`${STORAGE.flagsPrefix}${state.track}`, JSON.stringify(map));
   }
 
+  function toggleModuleComplete(modNum) {
+    const num = Number(modNum);
+    const set = getCompletedSet();
+    const wasDone = set.has(num);
+    if (wasDone) {
+      set.delete(num);
+    } else {
+      set.add(num);
+    }
+    const ok = safeWrite(
+      `${STORAGE.completedPrefix}${state.track}`,
+      JSON.stringify(Array.from(set).sort((a, b) => a - b))
+    );
+    if (!ok) {
+      showBookmarkError("Could not save chapter completion in this browser (storage blocked or full).", "rBookmarkErrorBanner");
+      return wasDone;
+    }
+    clearBookmarkErrors();
+    updateProgressUI();
+    return !wasDone;
+  }
+
+  // --------------------------------------------------------------------------
+  // BOOKMARKS (SAVED HIGHLIGHTS -> MY COMPASS)
+  // --------------------------------------------------------------------------
+  function getBookmarks(track = state.track) {
+    const arr = readJson(`${STORAGE.bookmarksPrefix}${track}`, []);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((item) => item && typeof item.id === "string" && typeof item.modNum === "number");
+  }
+
+  function isBookmarked(id, track = state.track) {
+    return getBookmarks(track).some((item) => item.id === id);
+  }
+
+  function showBookmarkError(msg, bannerId = "rBookmarkErrorBanner") {
+    const el = document.getElementById(bannerId);
+    if (el) {
+      el.textContent = msg;
+      el.hidden = false;
+    }
+  }
+
+  function clearBookmarkErrors() {
+    ["rBookmarkErrorBanner", "cBookmarkErrorBanner"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.hidden = true;
+        el.textContent = "";
+      }
+    });
+  }
+
+  function toggleBookmark(entry, bannerId = "rBookmarkErrorBanner") {
+    const current = getBookmarks();
+    const existsIdx = current.findIndex((item) => item.id === entry.id);
+    const next = existsIdx >= 0
+      ? current.filter((item) => item.id !== entry.id)
+      : [...current, { ...entry, savedAt: Date.now() }];
+
+    const ok = safeWrite(`${STORAGE.bookmarksPrefix}${state.track}`, JSON.stringify(next));
+    if (!ok) {
+      showBookmarkError("Could not save bookmark in this browser — storage appears blocked or full.", bannerId);
+      return { ok: false, saved: existsIdx >= 0 };
+    }
+    clearBookmarkErrors();
+    updateDashSavedCount();
+    return { ok: true, saved: existsIdx < 0 };
+  }
+
+  function removeBookmarkById(id) {
+    const current = getBookmarks();
+    const next = current.filter((item) => item.id !== id);
+    const ok = safeWrite(`${STORAGE.bookmarksPrefix}${state.track}`, JSON.stringify(next));
+    if (!ok) {
+      showBookmarkError("Could not update saved highlights — browser storage appears blocked.", "cBookmarkErrorBanner");
+      return false;
+    }
+    clearBookmarkErrors();
+    updateDashSavedCount();
+    return true;
+  }
+
+  function bookmarkSvg(filled) {
+    return `<svg class="bookmark-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 3.25A1.25 1.25 0 0 1 6.25 2h7.5A1.25 1.25 0 0 1 15 3.25v14.1a.5.5 0 0 1-.8.4L10 14.55l-4.2 3.2a.5.5 0 0 1-.8-.4V3.25Z" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`;
+  }
+
+  function syncBookmarkButton(btn, saved, itemName) {
+    if (!btn) return;
+    btn.classList.toggle("is-saved", saved);
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    btn.setAttribute("aria-label", saved ? `Remove ${itemName} from My Compass` : `Save ${itemName} to My Compass`);
+    btn.setAttribute("title", saved ? "Saved in My Compass (tap to remove)" : "Save to My Compass");
+    btn.innerHTML = bookmarkSvg(saved);
+  }
+
+  function updateDashSavedCount() {
+    const count = getBookmarks().length;
+    const btn = document.getElementById("rDashSavedBtn");
+    const countEl = document.getElementById("rDashSavedCount");
+    if (countEl) countEl.textContent = String(count);
+    if (btn) btn.hidden = count === 0;
+  }
+
   // --------------------------------------------------------------------------
   // PROGRESS & RESUME UI
   // --------------------------------------------------------------------------
@@ -210,12 +315,18 @@
     safeWrite(STORAGE.section, state.lastSection);
     safeWrite(STORAGE.track, state.track);
 
-    goToScreen(4, true, state.lastSection !== "reflection");
+    const hasAnchorScroll = section === "reflection" || section === "decode" || section === "takeaway";
+    goToScreen(4, true, !hasAnchorScroll);
 
-    if (state.lastSection === "reflection") {
+    if (hasAnchorScroll) {
       requestAnimationFrame(() => {
-        const rBox = document.getElementById("rReflectionBox");
-        if (rBox) rBox.scrollIntoView({ behavior: "instant", block: "center" });
+        const targetMap = {
+          reflection: "rReflectionBox",
+          decode: "rDecodeSection",
+          takeaway: "rTakeaway",
+        };
+        const el = document.getElementById(targetMap[section]);
+        if (el) el.scrollIntoView({ behavior: "instant", block: "center" });
       });
     }
   }
@@ -393,6 +504,75 @@
   // --------------------------------------------------------------------------
   // SCREEN 04 — INTERACTIVE CHAPTER READER (ALL 9 CHAPTERS × BOTH TRACKS)
   // --------------------------------------------------------------------------
+  function renderProgressDashes(mod, doneSet) {
+    const host = document.getElementById("rProgressDashes");
+    const posEl = document.getElementById("rDashPos");
+    const doneEl = document.getElementById("rDashDone");
+    if (posEl) posEl.textContent = `CH. 0${mod.num} OF 0${TOTAL_MODS}`;
+    if (doneEl) doneEl.textContent = `${doneSet.size} / ${TOTAL_MODS} DONE`;
+    updateDashSavedCount();
+    if (!host) return;
+
+    host.innerHTML = MODULES.map((m) => {
+      const isCurrent = m.num === mod.num;
+      const isDone = doneSet.has(m.num);
+      const cls = [
+        "reader-dash-btn",
+        isDone ? "is-done" : "is-remaining",
+        isCurrent ? "is-current" : "",
+      ].filter(Boolean).join(" ");
+      const statusTxt = isCurrent
+        ? (isDone ? "current, completed" : "current chapter")
+        : (isDone ? "completed" : "not completed");
+      return `
+        <button type="button" class="${cls}" data-mod-open="${m.num}" aria-label="Chapter 0${m.num}: ${escapeHtml(m.short)} (${statusTxt})" ${isCurrent ? 'aria-current="step"' : ""}>
+          <span class="reader-dash-bar-fill" aria-hidden="true"></span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderDecodeCard(mod) {
+    const host = document.getElementById("rDecodeSection");
+    if (!host) return;
+    const dec = mod.decode;
+    if (!dec) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+
+    const saved = isBookmarked(dec.id);
+    const accentClass = dec.accent === "clay" ? "decode-accent-clay" : "decode-accent-aegean";
+
+    host.hidden = false;
+    host.innerHTML = `
+      <div class="decode-card ${accentClass}" data-decode-id="${escapeHtml(dec.id)}">
+        <div class="decode-header">
+          <div class="decode-header-copy">
+            <span class="mono decode-kicker">${escapeHtml(dec.kicker)}</span>
+            <h3 class="decode-title">${escapeHtml(dec.title)}</h3>
+            <p class="decode-subtitle">${escapeHtml(dec.subtitle)}</p>
+          </div>
+          <button type="button" class="bookmark-btn bookmark-btn-header no-print ${saved ? "is-saved" : ""}" data-bookmark-decode="${mod.num}" aria-pressed="${saved ? "true" : "false"}" aria-label="${saved ? `Remove ${escapeHtml(dec.title)} from My Compass` : `Save ${escapeHtml(dec.title)} to My Compass`}" title="${saved ? "Saved in My Compass (tap to remove)" : "Save to My Compass"}">
+            ${bookmarkSvg(saved)}
+          </button>
+        </div>
+        <div class="decode-body">
+          ${dec.rows.map((row, idx) => `
+            <div class="decode-row">
+              <div class="decode-row-term">
+                <span class="mono decode-row-idx">0${idx + 1}</span>
+                <strong>${escapeHtml(row.term)}</strong>
+              </div>
+              <p class="decode-row-meaning">${escapeHtml(row.meaning)}</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderChapterStrip() {
     const strip = document.getElementById("chapterStrip");
     if (!strip) return;
@@ -674,6 +854,8 @@
     const trackBit = mod.track[state.track];
     const doneSet = getCompletedSet();
 
+    clearBookmarkErrors();
+    renderProgressDashes(mod, doneSet);
     renderChapterStrip();
 
     document.getElementById("rModNum").textContent = mod.numLabel;
@@ -695,6 +877,8 @@
 
     document.getElementById("rTrackCalloutLabel").textContent = trackBit.label;
     document.getElementById("rTrackCalloutBody").innerHTML = trackBit.prose.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+    renderDecodeCard(mod);
 
     renderMyths(mod, trackBit);
 
@@ -754,16 +938,39 @@
 
     document.getElementById("rTakeaway").textContent = mod.takeaway;
 
-    // Prev / Continue buttons
+    // Sync Bookmark button states for Chapter Prompt and Key Takeaway
+    syncBookmarkButton(
+      document.getElementById("rBookmarkPromptBtn"),
+      isBookmarked(`prompt:${mod.num}`),
+      `Chapter 0${mod.num} prompt`
+    );
+    syncBookmarkButton(
+      document.getElementById("rBookmarkTakeawayBtn"),
+      isBookmarked(`takeaway:${mod.num}`),
+      `Chapter 0${mod.num} takeaway`
+    );
+
+    // Thumb-Zone Navigation Bar (< Prev · [✓ Got it / Completed] · Next >)
     const prevModBtn = document.getElementById("rPrevModBtn");
-    const nextModLabel = document.getElementById("rNextModLabel");
+    const gotItBtn = document.getElementById("rGotItBtn");
+    const gotItLabel = document.getElementById("rGotItLabel");
+    const nextModBtn = document.getElementById("rNextModBtn");
+    const nextEdgeLabel = document.getElementById("rNextEdgeLabel");
+    const isDone = doneSet.has(mod.num);
+
     if (prevModBtn) prevModBtn.disabled = mod.num === 1;
-    if (nextModLabel) {
-      if (mod.num < TOTAL_MODS) {
-        nextModLabel.textContent = `Mark Complete & Continue to Module 0${mod.num + 1}`;
-      } else {
-        nextModLabel.textContent = "Complete Course & Open My Compass";
-      }
+    if (gotItBtn) {
+      gotItBtn.classList.toggle("is-done", isDone);
+      gotItBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
+    }
+    if (gotItLabel) {
+      gotItLabel.textContent = isDone ? "Completed" : "Got it";
+    }
+    if (nextEdgeLabel) {
+      nextEdgeLabel.textContent = mod.num < TOTAL_MODS ? "Next" : "Compass";
+    }
+    if (nextModBtn) {
+      nextModBtn.setAttribute("aria-label", mod.num < TOTAL_MODS ? `Next chapter (Chapter 0${mod.num + 1})` : "Open My Compass");
     }
   }
 
@@ -818,7 +1025,51 @@
       }).join("");
     }
 
-    // 2. Reflections across all 9 chapters
+    // 2. Saved Highlights (Bookmarked Concept Breakdowns, Takeaways & Prompts)
+    const savedBlock = document.getElementById("cSavedBlock");
+    const savedHost = document.getElementById("cSavedList");
+    const savedCountBadge = document.getElementById("cSavedCountBadge");
+    const bookmarks = getBookmarks();
+    if (savedCountBadge) savedCountBadge.textContent = `${bookmarks.length} SAVED`;
+    if (savedBlock) savedBlock.classList.toggle("is-empty", bookmarks.length === 0);
+    if (savedHost) {
+      if (bookmarks.length === 0) {
+        savedHost.innerHTML = `
+          <div class="compass-saved-empty">
+            No highlights pinned yet. Tap the bookmark icon on any Concept Breakdown card, One Line to Keep, or chapter prompt to keep it here.
+          </div>
+        `;
+      } else {
+        const typeLabelMap = {
+          decode: "CONCEPT BREAKDOWN",
+          takeaway: "ONE LINE TO KEEP",
+          prompt: "CHAPTER PROMPT",
+        };
+        savedHost.innerHTML = bookmarks.map((b) => {
+          const typeLabel = typeLabelMap[b.type] || "HIGHLIGHT";
+          const sectionKey = b.type === "prompt" ? "reflection" : (b.type === "decode" ? "decode" : "takeaway");
+          const rowsHtml = Array.isArray(b.rows) && b.rows.length > 0
+            ? `<div class="compass-saved-rows">${b.rows.map((r) => `<div class="compass-saved-row"><strong>${escapeHtml(r.term)}:</strong> ${escapeHtml(r.meaning)}</div>`).join("")}</div>`
+            : `<p class="compass-saved-text">${escapeHtml(b.text || "")}</p>`;
+          return `
+            <div class="compass-saved-card" data-saved-id="${escapeHtml(b.id)}">
+              <div class="compass-saved-head mono">
+                <span class="compass-saved-tag">MOD. 0${b.modNum} · ${typeLabel}</span>
+                <div class="compass-saved-actions no-print">
+                  <button type="button" class="compass-jump-btn mono" data-jump-bookmark="${b.modNum}:${sectionKey}">OPEN CH. 0${b.modNum} →</button>
+                  <button type="button" class="compass-remove-btn mono" data-remove-bookmark="${escapeHtml(b.id)}" aria-label="Remove ${escapeHtml(b.title)} from Saved Highlights">REMOVE ✕</button>
+                </div>
+              </div>
+              <div class="compass-saved-title">${escapeHtml(b.title)}</div>
+              ${b.subtitle ? `<p class="compass-saved-sub">${escapeHtml(b.subtitle)}</p>` : ""}
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // 3. Reflections across all 9 chapters
     const refHost = document.getElementById("cReflectionsList");
     if (refHost) {
       refHost.innerHTML = MODULES.map((m) => {
@@ -855,6 +1106,66 @@
     if (foot) {
       foot.textContent = `${COURSE.notAPsak} · Saved privately in this browser — bring a printed copy to a trusted mentor, therapist, or rav.`;
     }
+  }
+
+  function buildCompassExportText() {
+    const doneSet = getCompletedSet();
+    const trackLabel = state.track === "women" ? "Young Woman Track" : "Young Man Track";
+    const lines = [
+      "MY BUILDING FOREVER COMPASS",
+      `${trackLabel} · ${doneSet.size} / ${TOTAL_MODS} Chapters Complete`,
+      "==================================================",
+      "",
+      "01. GUT-CHECK SHIFTS (BEFORE -> NOW)",
+    ];
+
+    const logged = MODULES.filter((m) =>
+      safeRead(`${STORAGE.gutBeforePrefix}${m.num}_${state.track}`) !== null ||
+      safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`) !== null
+    );
+    const showMods = logged.length > 0 ? logged : [MODULES[0], MODULES[3], MODULES[4], MODULES[7], MODULES[8]];
+    showMods.forEach((m) => {
+      const bRaw = safeRead(`${STORAGE.gutBeforePrefix}${m.num}_${state.track}`);
+      const aRaw = safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`);
+      const status = aRaw === null && bRaw === null
+        ? "Not logged yet"
+        : (aRaw === null ? `Before ${bRaw}%` : `Before ${bRaw ?? 50}% -> Now ${aRaw}%`);
+      lines.push(`- Ch. 0${m.num} (${m.gutCheck.shortTitle}): ${status}`);
+    });
+
+    lines.push("", "02. SAVED HIGHLIGHTS");
+    const bookmarks = getBookmarks();
+    if (bookmarks.length === 0) {
+      lines.push("- None saved yet.");
+    } else {
+      bookmarks.forEach((b) => {
+        lines.push(`- [Ch. 0${b.modNum}] ${b.title}`);
+        if (b.subtitle) lines.push(`  ${b.subtitle}`);
+        if (Array.isArray(b.rows) && b.rows.length > 0) {
+          b.rows.forEach((r) => lines.push(`  • ${r.term}: ${r.meaning}`));
+        } else if (b.text) {
+          lines.push(`  "${b.text}"`);
+        }
+      });
+    }
+
+    lines.push("", "03. MY WRITTEN REFLECTIONS");
+    let anyRef = false;
+    MODULES.forEach((m) => {
+      const ans = (safeRead(`${STORAGE.reflectPrefix}${m.num}_${state.track}`) || "").trim();
+      if (ans) {
+        anyRef = true;
+        lines.push(`- Ch. 0${m.num} (${m.short}): ${m.track[state.track].reflect}`);
+        lines.push(`  ${ans}`);
+      }
+    });
+    if (!anyRef) lines.push("- No written reflections saved yet.");
+
+    lines.push("", "04. FOUR NEXT STEPS AFTER THE COURSE");
+    COURSE.nextSteps.forEach((ns, idx) => {
+      lines.push(`${idx + 1}. ${ns.title} — ${ns.detail}`);
+    });
+    return lines.join("\n");
   }
 
   // --------------------------------------------------------------------------
@@ -914,6 +1225,56 @@
       const jumpRefBtn = e.target.closest("[data-jump-reflect]");
       if (jumpRefBtn) {
         openModule(Number(jumpRefBtn.dataset.jumpReflect), "reflection");
+        return;
+      }
+
+      // Jump back from Saved Highlights in My Compass to that chapter & section
+      const jumpBmBtn = e.target.closest("[data-jump-bookmark]");
+      if (jumpBmBtn) {
+        const [modStr, sec] = jumpBmBtn.dataset.jumpBookmark.split(":");
+        openModule(Number(modStr), sec || "top");
+        return;
+      }
+
+      // Remove a Saved Highlight from My Compass
+      const removeBmBtn = e.target.closest("[data-remove-bookmark]");
+      if (removeBmBtn) {
+        if (removeBookmarkById(removeBmBtn.dataset.removeBookmark)) {
+          renderCompass();
+        }
+        return;
+      }
+
+      // 1-Tap Bookmark on Concept Breakdown ("Decode") Card
+      const bmDecodeBtn = e.target.closest("[data-bookmark-decode]");
+      if (bmDecodeBtn) {
+        const modNum = Number(bmDecodeBtn.dataset.bookmarkDecode);
+        const mod = MODULES[modNum - 1];
+        if (mod && mod.decode) {
+          const dec = mod.decode;
+          const res = toggleBookmark({
+            id: dec.id,
+            type: "decode",
+            modNum: mod.num,
+            modShort: mod.short,
+            title: dec.title,
+            subtitle: dec.subtitle,
+            rows: dec.rows,
+          });
+          syncBookmarkButton(bmDecodeBtn, res.saved, dec.title);
+        }
+        return;
+      }
+
+      // Jump from top dash Saved pill straight to Saved Highlights inside My Compass
+      if (e.target.closest("#rDashSavedBtn")) {
+        state.lastSection = "top";
+        safeWrite(STORAGE.section, "top");
+        goToScreen(5, true, false);
+        requestAnimationFrame(() => {
+          const savedBlk = document.getElementById("cSavedBlock");
+          if (savedBlk) savedBlk.scrollIntoView({ behavior: "instant", block: "start" });
+        });
         return;
       }
 
@@ -1107,13 +1468,60 @@
       });
     }
 
-    // Reader Ordinary Continue Path (Module 1 -> 2 -> ... -> 9 -> My Compass)
+    // 1-Tap Bookmark: Chapter Reflection / Conversation Prompt
+    document.getElementById("rBookmarkPromptBtn")?.addEventListener("click", (e) => {
+      const mod = MODULES[state.readMod - 1];
+      if (!mod) return;
+      const trackBit = mod.track[state.track];
+      const res = toggleBookmark({
+        id: `prompt:${mod.num}`,
+        type: "prompt",
+        modNum: mod.num,
+        modShort: mod.short,
+        title: `Ch. 0${mod.num} Prompt — ${mod.short}`,
+        text: trackBit.reflect,
+      });
+      syncBookmarkButton(e.currentTarget, res.saved, `Chapter 0${mod.num} prompt`);
+    });
+
+    // 1-Tap Bookmark: Key Takeaway ("One Line to Keep")
+    document.getElementById("rBookmarkTakeawayBtn")?.addEventListener("click", (e) => {
+      const mod = MODULES[state.readMod - 1];
+      if (!mod) return;
+      const res = toggleBookmark({
+        id: `takeaway:${mod.num}`,
+        type: "takeaway",
+        modNum: mod.num,
+        modShort: mod.short,
+        title: `One Line to Keep — ${mod.short}`,
+        text: mod.takeaway,
+      });
+      syncBookmarkButton(e.currentTarget, res.saved, `Chapter 0${mod.num} takeaway`);
+    });
+
+    // Thumb-Zone Module Navigation Bar (< Prev · [✓ Got it / Completed] · Next >)
     document.getElementById("rPrevModBtn")?.addEventListener("click", () => {
       if (state.readMod > 1) openModule(state.readMod - 1, "top");
     });
 
+    document.getElementById("rGotItBtn")?.addEventListener("click", () => {
+      const nowDone = toggleModuleComplete(state.readMod);
+      const doneSet = getCompletedSet();
+      const mod = MODULES[state.readMod - 1];
+      const gotItBtn = document.getElementById("rGotItBtn");
+      const gotItLabel = document.getElementById("rGotItLabel");
+      const donePill = document.getElementById("rDonePill");
+      if (gotItBtn) {
+        gotItBtn.classList.toggle("is-done", nowDone);
+        gotItBtn.setAttribute("aria-pressed", nowDone ? "true" : "false");
+      }
+      if (gotItLabel) gotItLabel.textContent = nowDone ? "Completed" : "Got it";
+      if (donePill) donePill.hidden = !nowDone;
+      if (mod) renderProgressDashes(mod, doneSet);
+      renderChapterStrip();
+    });
+
     document.getElementById("rNextModBtn")?.addEventListener("click", () => {
-      markModuleComplete(state.readMod);
       if (state.readMod < TOTAL_MODS) {
         openModule(state.readMod + 1, "top");
       } else {
@@ -1123,9 +1531,44 @@
       }
     });
 
-    // Compass Print Button
+    // Compass Print & Copy Summary Buttons
     document.getElementById("cPrintBtn")?.addEventListener("click", () => {
       window.print();
+    });
+
+    document.getElementById("cCopyBtn")?.addEventListener("click", async () => {
+      const labelEl = document.getElementById("cCopyLabel");
+      const text = buildCompassExportText();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+      if (labelEl) {
+        labelEl.textContent = copied ? "Copied Summary ✓" : "Copy Unavailable — Use Print/PDF";
+        window.setTimeout(() => {
+          labelEl.textContent = "Copy Full Summary";
+        }, 2600);
+      }
     });
 
     // Keyboard Left/Right Screen Navigation (disabled inside inputs/textareas)

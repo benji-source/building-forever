@@ -154,6 +154,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "Six months later, that same friend is dating someone who checks every lifestyle box — and tells you at midnight they feel weirdly lonely every time they hang out.",
         "twistAsk": "What was missing from the checklist?",
         "twistInsight": "Compatibility on paper isn’t connection in a room. When you reduce a person to a lifestyle upgrade, you end up sitting across from a résumé instead of a teammate."
+      },
+      "decode": {
+        "id": "decode:1",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 01",
+        "title": "Who You Are When Tired",
+        "subtitle": "Dates show the highlight reel. Ordinary weeknights show the foundation.",
+        "rows": [
+          {
+            "term": "Highlight reel",
+            "meaning": "Polished, patient, and easy to talk to for ninety minutes across a table."
+          },
+          {
+            "term": "Baseline self",
+            "meaning": "How you speak to your family, handle a delay, or recover when a day goes sideways."
+          },
+          {
+            "term": "Real readiness",
+            "meaning": "Closing the gap between the two before anyone is asked to live inside it."
+          }
+        ]
       }
     },
     {
@@ -321,6 +342,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "Later that week, they text: “Thanks for hearing me out Tuesday — I actually thought more about your side too.”",
         "twistAsk": "What did that one text just tell you about their character?",
         "twistInsight": "You just watched *ezer kenegdo* in live motion: someone strong enough to state a real view, and humble enough to let your view matter without turning it into a power struggle."
+      },
+      "decode": {
+        "id": "decode:2",
+        "accent": "clay",
+        "kicker": "CONCEPT BREAKDOWN · CH. 02",
+        "title": "Giving vs. Taking",
+        "subtitle": "A contract trades interests. A covenant builds an “us.”",
+        "rows": [
+          {
+            "term": "Contract",
+            "meaning": "Tracks who gave more and keeps an exit open the moment the math stops paying."
+          },
+          {
+            "term": "Covenant",
+            "meaning": "Makes room for someone to lean on you, including weeks they can’t match you."
+          },
+          {
+            "term": "Ezer kenegdo",
+            "meaning": "Standing across from each other as equals — close enough to tell the truth and lift each other."
+          }
+        ]
       }
     },
     {
@@ -731,6 +773,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "Now your roommate says that if you don’t know yet, you should end it tonight.",
         "twistAsk": "Does any part of your answer change? Why?",
         "twistInsight": "Your roommate isn’t the one marrying this person. Outside urgency creates anxious dating decisions; calm curiosity on your own clock lets real feeling surface (or lets an honest no become clear without panic)."
+      },
+      "decode": {
+        "id": "decode:4",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 04",
+        "title": "Chemistry vs. Character",
+        "subtitle": "Spark gets you in the door. Middos decide what it feels like to live there.",
+        "rows": [
+          {
+            "term": "Fish love",
+            "meaning": "Loving how someone makes you feel, rather than wanting their real good."
+          },
+          {
+            "term": "Ikar (main thing)",
+            "meaning": "Middos, honesty, values, and how they speak to you when the evening runs long."
+          },
+          {
+            "term": "Tafel (secondary)",
+            "meaning": "Early intensity that rises and dips — welcome as a start, never enough as a floor."
+          }
+        ]
       }
     },
     {
@@ -1116,6 +1179,27 @@ window.BF_COURSE_DATA = {
             "why": "Ambiguity isn’t automatically a red flag — temperament varies wildly. Name it warmly or give it another low-pressure meeting in a different setting before writing a whole story in your head."
           }
         ]
+      },
+      "decode": {
+        "id": "decode:6",
+        "accent": "clay",
+        "kicker": "CONCEPT BREAKDOWN · CH. 06",
+        "title": "Quirk vs. Red Flag",
+        "subtitle": "Every human has edges. Learn which ones to smile at and which ones stop the car.",
+        "rows": [
+          {
+            "term": "Quirk",
+            "meaning": "Awkward timing, nervous habits, or different tastes that soften once two people relax."
+          },
+          {
+            "term": "Pause & talk",
+            "meaning": "Friction in expectations or communication that deserves a calm, honest look with a mentor."
+          },
+          {
+            "term": "Hard red flag",
+            "meaning": "Contempt, dishonesty, or controlling patterns — never something a chuppah fixes."
+          }
+        ]
       }
     },
     {
@@ -1346,6 +1430,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "The no wasn’t yours. The other person ended it while you still wanted to know more.",
         "twistAsk": "What, if anything, is yours to decide now?",
         "twistInsight": "You don’t control someone else’s yes, only your own dignity and next step. Grieve the disappointment honestly for a beat, don’t turn it into a verdict on your worth, and move forward with your head up."
+      },
+      "decode": {
+        "id": "decode:7",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 07",
+        "title": "Résumé vs. Reality",
+        "subtitle": "A page lists credentials. A marriage lives with the person.",
+        "rows": [
+          {
+            "term": "On paper",
+            "meaning": "Schools, family name, height, and curated lines written to impress strangers."
+          },
+          {
+            "term": "In the room",
+            "meaning": "How they treat someone they don’t have to impress, and whether you feel safe being yourself."
+          },
+          {
+            "term": "The real test",
+            "meaning": "Pick a teammate for a tight month, a sick parent, and a simcha — not a wedding photo."
+          }
+        ]
       }
     },
     {

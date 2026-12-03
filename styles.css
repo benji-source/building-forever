@@ -2913,3 +2913,508 @@ input[type="range"]::-moz-range-thumb {
   color: var(--muted);
   letter-spacing: 0.01em;
 }
+
+
+/* ============================================================================
+   UX POLISH — SEGMENTED DASHES, CONCEPT BREAKDOWN CARDS, BOOKMARKS & THUMB BAR
+   100% Palette I (Aegean #1E5B69 · Warm Clay #D45F39 · Bone #F8F6F0 · Ink #152328)
+   ============================================================================ */
+
+/* 1. Segmented 9-Chapter Top Progress Dashes */
+.reader-dash-bar {
+  padding: 10px 16px 8px;
+  background: var(--bone);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.reader-dash-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.reader-dash-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dash-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--aegean);
+  background: var(--butter-soft);
+  color: var(--aegean-dark);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 2px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.dash-saved-pill:hover {
+  background: var(--aegean);
+  color: #FFFFFF;
+}
+
+.reader-dashes {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+
+.reader-dash-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 0;
+  min-height: 22px;
+  background: transparent;
+}
+
+.reader-dash-bar-fill {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(21, 35, 40, 0.16);
+  transition: background 140ms ease, height 140ms ease, transform 140ms ease;
+}
+
+.reader-dash-btn.is-done .reader-dash-bar-fill {
+  background: var(--aegean);
+}
+
+.reader-dash-btn.is-current .reader-dash-bar-fill {
+  height: 7px;
+  background: var(--vermilion);
+}
+
+.reader-dash-btn.is-done.is-current .reader-dash-bar-fill {
+  height: 7px;
+  background: var(--aegean-dark);
+  box-shadow: inset 0 -2px 0 var(--vermilion);
+}
+
+.reader-dash-btn:hover .reader-dash-bar-fill {
+  transform: scaleY(1.25);
+}
+
+/* 2. Concept Breakdown (“Decode”) Cards — Palette I Architectural Anatomy */
+.decode-section {
+  margin: 22px 0;
+}
+
+.decode-card {
+  border: 1.5px solid var(--ink);
+  background: #FFFFFF;
+  box-shadow: 3px 3px 0 rgba(21, 35, 40, 0.12);
+  overflow: hidden;
+}
+
+.decode-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 15px;
+  border-bottom: 1.5px solid var(--ink);
+  color: #FFFFFF;
+}
+
+.decode-accent-aegean .decode-header {
+  background: var(--aegean);
+}
+
+.decode-accent-clay .decode-header {
+  background: var(--vermilion);
+}
+
+.decode-header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.decode-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 5px;
+}
+
+.decode-title {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.decode-subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.decode-body {
+  background: #FFFFFF;
+}
+
+.decode-row {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.decode-row:nth-child(even) {
+  background: var(--bone);
+}
+
+.decode-row:last-child {
+  border-bottom: none;
+}
+
+.decode-row-term {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.decode-row-idx {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--aegean);
+  flex: 0 0 auto;
+}
+
+.decode-accent-clay .decode-row-idx {
+  color: var(--vermilion-dark);
+}
+
+.decode-row-meaning {
+  margin: 4px 0 0;
+  font-size: 13.8px;
+  line-height: 1.48;
+  color: var(--slate);
+}
+
+/* 3. 1-Tap Bookmark Buttons (44px+ accessible targets across all surfaces) */
+.bookmark-btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: background 130ms ease, color 130ms ease, border-color 130ms ease, transform 90ms ease;
+}
+
+.bookmark-btn:active {
+  transform: scale(0.95);
+}
+
+.bookmark-btn-header {
+  color: #FFFFFF;
+  background: rgba(21, 35, 40, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+}
+
+.bookmark-btn-header:hover {
+  background: rgba(21, 35, 40, 0.30);
+}
+
+.bookmark-btn-header.is-saved {
+  background: var(--bone);
+  color: var(--ink);
+  border-color: var(--bone);
+}
+
+.bookmark-btn-light {
+  color: var(--ink);
+  background: var(--bone);
+  border: 1.5px solid var(--rule-mid);
+}
+
+.bookmark-btn-light:hover {
+  background: var(--butter);
+  border-color: var(--ink);
+}
+
+.bookmark-btn-light.is-saved {
+  background: var(--aegean);
+  color: #FFFFFF;
+  border-color: var(--aegean);
+}
+
+.bookmark-btn-dark {
+  color: var(--bone);
+  background: rgba(248, 246, 240, 0.08);
+  border: 1.5px solid rgba(248, 246, 240, 0.34);
+}
+
+.bookmark-btn-dark:hover {
+  background: rgba(248, 246, 240, 0.18);
+}
+
+.bookmark-btn-dark.is-saved {
+  background: var(--vermilion);
+  color: #FFFFFF;
+  border-color: var(--vermilion);
+}
+
+.reflection-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.takeaway-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.takeaway-head .takeaway-kicker {
+  margin-bottom: 0;
+}
+
+/* Truthful Bookmark / Storage Error Alert (Strictly #B42318) */
+.bookmark-error-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #FEF3F2;
+  border: 1.5px solid #B42318;
+  color: #B42318;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 4. Thumb-Zone Bottom Module Bar (< Prev · [✓ Got it / Completed] · Next >) */
+.reader-continue-bar.thumb-nav-bar {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(76px, auto) 1fr minmax(76px, auto);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.btn-thumb-edge {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--bone);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.btn-thumb-edge:hover:not(:disabled) {
+  background: var(--butter);
+}
+
+.btn-thumb-edge:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.thumb-chev {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.btn-got-it {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-got-it:hover {
+  background: var(--slate);
+}
+
+.btn-got-it.is-done {
+  background: var(--aegean);
+  border-color: var(--aegean);
+  color: #FFFFFF;
+}
+
+.btn-got-it.is-done:hover {
+  background: var(--aegean-dark);
+  border-color: var(--aegean-dark);
+}
+
+.got-it-check {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* 5. My Compass — Saved Highlights & Copy Export Button */
+.compass-copy-btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  font-size: 13.5px;
+}
+
+.compass-block-head-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compass-saved-count {
+  color: var(--aegean-dark);
+}
+
+.compass-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compass-saved-empty {
+  padding: 14px 15px;
+  border: 1px dashed var(--rule-mid);
+  background: var(--bone);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+.compass-saved-card {
+  padding: 12px 13px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--ink);
+  border-left: 4px solid var(--aegean);
+}
+
+.compass-saved-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--aegean-dark);
+}
+
+.compass-saved-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compass-remove-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--rule-mid);
+  background: var(--bone);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+
+.compass-remove-btn:hover {
+  border-color: #B42318;
+  color: #B42318;
+  background: #FEF3F2;
+}
+
+.compass-saved-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.compass-saved-sub {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.compass-saved-text {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--slate);
+}
+
+.compass-saved-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.compass-saved-row {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--slate);
+}
+
+.compass-saved-row strong {
+  color: var(--ink);
+}
+
+@media print {
+  .compass-block.is-empty {
+    display: none !important;
+  }
+  .compass-saved-card {
+    break-inside: avoid;
+    border-width: 1px;
+    padding: 8px 10px;
+  }
+}
