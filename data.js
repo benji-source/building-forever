@@ -1,4 +1,8 @@
-// Building Forever — Complete 9-Module Interactive Course Data (Both Tracks)
+/* ============================================================================
+   BUILDING FOREVER — COMPLETE 9-MODULE COURSE DATA (v2)
+   Single source of truth for all 9 modules, Mind-vs-Heart Spectrum,
+   4-books Decode cards, 36 Real Situations, Clarity Sheet, & Sources.
+   ============================================================================ */
 window.BF_COURSE_DATA = {
   "modules": [
     {
@@ -457,6 +461,10 @@ window.BF_COURSE_DATA = {
         {
           "ref": "John Bowlby & Sue Johnson — Secure Base Attachment",
           "en": "Attachment science shows that a warm, predictable home acts as a “secure base” that lowers chronic stress and gives adults and children the courage to engage the wider world — a clinical mirror of the Jewish home as a small sanctuary (*mikdash me’at*)."
+        },
+        {
+          "ref": "Rabbi Dr. Abraham J. Twerski, MD — The First Year of Marriage",
+          "en": "Rabbi Dr. Twerski points out how strange it is that couples pour months into planning one evening and almost none into preparing for the adjustment that starts the morning after. Two people bring two whole family cultures — schedules, spending habits, hospitality, silence vs. noise. Those differences are neither “right” nor “wrong,” and talking through them honestly before the chuppah keeps them from hardening into quiet resentment."
         }
       ],
       "track": {
@@ -535,6 +543,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "Now imagine you’re exhausted on a Thursday night, the sink is full, and a friend calls asking if they can stop by for twenty minutes.",
         "twistAsk": "What does building that kind of home look like before the wedding?",
         "twistInsight": "Nobody wakes up under the chuppah with a brand-new personality. Warmth, hospitality, and how you treat the people already living under your roof are the live rehearsal."
+      },
+      "decode": {
+        "id": "decode:3",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 03",
+        "title": "Two Upbringings, One Home",
+        "subtitle": "Your family’s normal isn’t the universal rulebook. Neither is theirs.",
+        "rows": [
+          {
+            "term": "Wedding vs. marriage",
+            "meaning": "Couples spend months on the hall, the menu, and the seating chart, and almost no time on how two households actually merge."
+          },
+          {
+            "term": "Different ≠ wrong",
+            "meaning": "How loud Shabbos dinner is, how money gets spent, how often you visit parents — two ways of growing up aren’t a moral verdict."
+          },
+          {
+            "term": "Name it before it hardens",
+            "meaning": "The small differences you brush past during dating are the exact ones that surprise you in month three. Talk about them while things are calm."
+          }
+        ]
       }
     },
     {
@@ -841,6 +870,10 @@ window.BF_COURSE_DATA = {
         {
           "myth": "Commitment limits me.",
           "truth": "Commitment is what makes deep giving possible, and deep giving is what makes deep love. Judaism treats marriage as a binding promise that shows up in what you actually do."
+        },
+        {
+          "myth": "Good communication mostly means knowing how to fight fairly.",
+          "truth": "That’s only half of it. Dr. Meir Wikler names four basic skills: sharing hurt without attacking, hearing hurt without getting defensive, giving warmth freely, and actually receiving a compliment without brushing it off. Give partial credit too — nobody does all four cleanly on day one."
         }
       ],
       "keyPoints": [
@@ -917,6 +950,10 @@ window.BF_COURSE_DATA = {
         {
           "ref": "Dr. John Gottman — The Four Horsemen (Especially Contempt)",
           "en": "Gottman identified four communication patterns that corrode trust: criticism (attacking character), contempt (mockery, eye-rolling, superiority), defensiveness, and stonewalling. Contempt is the single strongest clinical predictor of marital collapse — confirming why cruelty or mockery is never “working on middos.”"
+        },
+        {
+          "ref": "Dr. Meir Wikler — 10 Minutes a Day to a Better Marriage",
+          "en": "Veteran family therapist Dr. Meir Wikler defines an argument as a conversation on a sensitive topic where both people want to be the speaker and neither wants to be the listener. His method replaces the back-and-forth “tennis game” with structured 10-minute turns: one speaker, one listener who paraphrases in their own words (without parroting) and asks genuine questions, plus brief daily positive check-ins and “partial credit” instead of perfectionism. You can watch for the seeds of this on Dates 3–6: when you share a small preference or a compliment, do they get defensive, brush it off, or stay curious?"
         }
       ],
       "track": {
@@ -975,6 +1012,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "You made the request kindly. The other person mocked it in front of friends.",
         "twistAsk": "What changes: the request, or how you read the relationship?",
         "twistInsight": "The relationship — completely. In Gottman’s research, public mockery is **contempt**, the single strongest predictor of marital breakdown. Giving is mutual effort; cruelty or mockery is a red flag, never something to absorb."
+      },
+      "decode": {
+        "id": "decode:5",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 05",
+        "title": "Tennis Game vs. Taking Turns",
+        "subtitle": "Back-and-forth works for everyday chat. On anything tender, it turns into an argument.",
+        "rows": [
+          {
+            "term": "The tennis game",
+            "meaning": "When a topic feels sensitive and both people try to speak at once, nobody is actually listening. That’s how two good people end up arguing."
+          },
+          {
+            "term": "Taking turns (10 min)",
+            "meaning": "One Speaker, one Listener for ten minutes, then switch next time. You don’t have to defend yourself on your partner’s turn."
+          },
+          {
+            "term": "Paraphrase, don’t parrot",
+            "meaning": "Say it back in your own words (“what I hear you saying is… did I get that straight?”) and ask a real question. Understanding doesn’t require agreeing."
+          }
+        ]
       }
     },
     {
@@ -1066,11 +1124,15 @@ window.BF_COURSE_DATA = {
       "clinicalNotes": [
         {
           "ref": "Rabbi Dr. Abraham J. Twerski, MD — Healthy Self-Esteem",
-          "en": "As both a psychiatrist and Torah scholar, Rabbi Dr. Twerski distinguished genuine humility (knowing your worth comes from G-d, so you don’t need to inflate yourself) from low self-esteem (which makes you either cling to unhealthy partners or turn defensive under ordinary feedback)."
+          "en": "As both a psychiatrist and Torah scholar, Rabbi Dr. Twerski distinguished genuine humility (knowing your worth comes from G-d, so you don’t need to inflate yourself) from low self-esteem. Pointing to the spies in Numbers 13:33 (“we felt like grasshoppers in our own eyes, and so we were in theirs”), he notes that feeling small inside makes you either read every pause as rejection, or reach for control to feel big enough."
         },
         {
           "ref": "Lisa Twerski, LCSW — Distinguishing Normal Nerves from Control",
           "en": "Clinical work in the Jewish dating community emphasizes watching for behavioral consistency: respect for your pace, openness to outside mentors, kindness to service staff and family, and clean apologies — vs. isolation, mockery, or timeline coercion."
+        },
+        {
+          "ref": "Mordechai Weinberger, LCSW — Childhood Survival Modes Under Pressure",
+          "en": "Therapist Mordechai Weinberger notes that when dating gets tense, most people slip into a childhood “survival mode” without realizing it: going quiet and disappearing (Ghost), bending over backward to keep everyone happy (Fixer), swallowing stress into racing worry (Anxious), or snapping back first (Fighter). Knowing your own reflex before you date keeps you from mistaking an old script for a real verdict on the person across the table."
         }
       ],
       "track": {
@@ -1497,6 +1559,10 @@ window.BF_COURSE_DATA = {
         {
           "myth": "A sign, a lottery, or enough pressure will tell me.",
           "truth": "These questions aren’t settled by lots. And you don’t marry someone because a parent is worn out."
+        },
+        {
+          "myth": "If they were really into me, they’d show it the way I show it.",
+          "truth": "Not necessarily. An expressive “Fire” personality shows care out loud; a “Water” personality shows it by adapting quietly; an “Earth” personality shows it by remembering a detail and following through. Learn their language before deciding they don’t care."
         }
       ],
       "keyPoints": [
@@ -1597,12 +1663,20 @@ window.BF_COURSE_DATA = {
           "en": "There are no hard and fast rules… possibly this is a positive sign and possibly not. It is impossible that there be exactly the same feelings during the time of the first meeting and the time of the last meeting.",
           "href": "https://www.chabad.org/library/article_cdo/aid/2301532/jewish/Chapter-Eight-Expectations-and-Prospects.htm",
           "site": "Chabad.org"
+        },
+        {
+          "ref": "The Rebbe Rashab — Middos Shebamoach (Emotions Rooted in the Mind), Hemshech Samech-Vav / Torah Ohr teachings",
+          "en": "In Chabad Chassidic thought, the Rebbe Rashab explains how healthy middos (emotional attributes) don’t only erupt spontaneously from impulse; understanding and genuine appreciation in the mind (moach) can give birth to real emotional drawing in the heart over time. Applied to dating: steady respect and seeing someone’s goodness can open the door to felt love — though the Rebbe’s shidduchim letters always weigh each person’s actual emotional reality individually."
         }
       ],
       "clinicalNotes": [
         {
           "ref": "Anxious Urgency vs. Calm Discernment",
           "en": "Clinicians distinguish healthy discernment (slowing down to observe real patterns and consult trusted advisors) from anxious urgency (forcing a premature yes or premature no just to escape uncertainty). A partner who respects your need for calm clarity gives you vital data about married life."
+        },
+        {
+          "ref": "Mordechai Weinberger, LCSW — Mastering Relationships (The 4 Elements)",
+          "en": "Drawing on the Torah’s four foundational elements (Aish/Fire, Mayim/Water, Ruach/Wind, Afar/Earth), therapist Mordechai Weinberger shows how each temperament carries both a real gift and a predictable blind spot. In dating, plenty of false alarms come from judging another person’s element by your own default — assuming quiet means “not interested” or directness means “insensitive.” Separate temperament from character before making a call."
         }
       ],
       "track": {
@@ -1666,6 +1740,70 @@ window.BF_COURSE_DATA = {
         "changeFact": "One fact in the second letter changes. They ask for a few days. The other person keeps pushing, and makes fun of the request in front of friends.",
         "closeQuestion": "Which detail changed your answer?",
         "clinicalInsight": "Notice the line between healthy patience and harmful pressure: Letter 1 says give neutral feelings calm room to grow; Letter 2 says take a clear inner no seriously. And the moment someone pushes past your request for time or mocks you in front of friends, that pressure itself becomes the answer."
+      },
+      "spectrum": {
+        "id": "spectrum:8",
+        "kicker": "THE REAL SPECTRUM · CH. 08",
+        "title": "Five Ways Dating Actually Feels",
+        "intro": "Most dating advice pretends there are only two tracks: instant fireworks or a clear no. Real dating is wider than that. Find where you actually are before you decide what it means.",
+        "cases": [
+          {
+            "label": "01 · STRONG FEELING, QUIET MIND",
+            "situation": "Instant chemistry and pull, while honest questions about character, values, or everyday life haven’t really been checked yet.",
+            "read": "Strong attraction can steer the car before you’ve checked the brakes. Enjoy the warmth, and still slow down enough to see how they treat family, handle stress, and talk through a disagreement."
+          },
+          {
+            "label": "02 · CLEAR MIND, QUIET HEART",
+            "situation": "You see real character, shared values, and a good person across the table. You feel calm and normal around them, not lit up — and that scares you.",
+            "read": "Calm isn’t the same as cold. Ask honestly: do you feel at ease with them, respect them, and see room for warmth to grow? Or is something in you quietly pulling away? Those are two very different answers."
+          },
+          {
+            "label": "03 · MIND FIRST, HEART CATCHING UP",
+            "situation": "You started by paying attention to who they are. Over a few honest dates, respect and trust began turning into real warmth.",
+            "read": "This is one of the sturdiest ways a shidduch grows. Feelings built on what you actually know about a person tend to hold up on an ordinary Tuesday."
+          },
+          {
+            "label": "04 · MIND AND HEART TOGETHER",
+            "situation": "Your honest questions have solid answers, and you genuinely look forward to seeing them.",
+            "read": "Don’t invent a problem because it feels steady instead of dramatic. Keep checking the basics with calm eyes and talk things through with someone who knows you."
+          },
+          {
+            "label": "05 · ENGAGED — AND SUDDENLY PANICKING",
+            "situation": "You saw great qualities, pushed past your hesitation, and got engaged. Now fear hits hard: “They’re a great teammate, but what if I never feel real attraction and spend my life feeling dull?”",
+            "read": "Engagement turns normal commitment fear into a very loud voice. Don’t sit with that panic alone, and don’t swallow it either. Sit down with a mashpia, rav, or experienced mentor who knows you and separate engagement jitters from a real inner no — looking honestly at whether there is quiet warmth to build on, or genuine aversion."
+          }
+        ],
+        "anchors": [
+          {
+            "heading": "Meshichas halev (מְשִׁיכַת הַלֵּב) is a range, not a light switch",
+            "body": "The drawing of the heart doesn’t look identical in every couple. In some couples it arrives early as clear emotional pull. In others, it begins more quietly — looking at someone honestly and knowing, “I respect this person, I’m comfortable with them, and I can see myself growing to love them in marriage.”"
+          },
+          {
+            "heading": "Middos shebamoach (מִדּוֹת שֶׁבַּמֹּחַ) — when the mind leads the heart",
+            "body": "Chassidic thought speaks of emotions that begin in the mind — real understanding, respect, and appreciation — and gradually settle into felt warmth in the heart. That is worlds apart from forcing yourself past a clear no, dread, or physical aversion. Quiet respect with an open door can grow into deep love; overriding a real no is something else entirely."
+          }
+        ]
+      },
+      "decode": {
+        "id": "decode:8",
+        "accent": "clay",
+        "kicker": "CONCEPT BREAKDOWN · CH. 08",
+        "title": "Element vs. Red Flag",
+        "subtitle": "Sometimes a confusing date isn’t a character flaw. It’s different wiring.",
+        "rows": [
+          {
+            "term": "Fire & Water",
+            "meaning": "Fire is warm, expressive, and lights up a table — though it can speak before thinking. Water looks calm outside with real feeling inside — adaptable, yet slow to make waves."
+          },
+          {
+            "term": "Wind & Earth",
+            "meaning": "Wind thinks big-picture and processes quietly — sometimes loose on details. Earth is steady and gets things done — caring deeply without narrating feelings out loud."
+          },
+          {
+            "term": "The dating check",
+            "meaning": "Before turning a quiet pause into a verdict, check whether you’re misreading their element: Fire reading Water’s calm as disinterest, or Water reading Earth’s practicality as cold."
+          }
+        ]
       }
     },
     {
@@ -1782,6 +1920,10 @@ window.BF_COURSE_DATA = {
         {
           "ref": "Dr. John Gottman — Repair Attempts & Softened Startup",
           "en": "Even the happiest marriages experience misunderstandings on ordinary evenings. What separates lasting couples is not the absence of friction, but a *softened startup* (stating your own feeling without attacking character) and accepting early *repair attempts* before resentment hardens."
+        },
+        {
+          "ref": "Rabbi Aaron Laine — GPS (Guide · Purpose · Secret) For a Happier Marriage",
+          "en": "After nearly three decades counseling couples, Rabbi Aaron Laine tells engaged couples something plain: left purely to default instincts, marriage drifts, because men and women often draw encouragement from different places. The deliberate shift is simple to state and takes real practice: for him, focusing on pleasing his wife, shared purpose, and peace at home; for her, speaking needs clearly instead of expecting mind-reading, affirming what she respects, and accepting different wiring without taking it personally."
         }
       ],
       "track": {
@@ -1790,7 +1932,8 @@ window.BF_COURSE_DATA = {
           "prose": [
             "For a young man: the added guard matters most when a man leaves the beis midrash and starts earning a living. The old routine won’t hold by itself. That’s exactly when he needs more Torah and more mitzvos, not less, and more care in thought, speech and action.",
             "That includes your eyes and your time, especially on a screen. The principle is the verse from Module 4, Numbers 15:39. The details are for someone you trust.",
-            "Engagement already makes you responsible for another Jewish soul. For the first year, the Torah’s instruction is to make your wife happy (Deuteronomy 24:5). The practical halachos you’ll learn with a rav."
+            "Engagement already makes you responsible for another Jewish soul. For the first year, the Torah’s instruction is to make your wife happy (Deuteronomy 24:5). The practical halachos you’ll learn with a rav.",
+            "One practical shift for year one: it’s easy for a young husband to think, “I work hard, I’m loyal, I told her I love her — what else is there?” A marriage doesn’t run on unspoken assumptions. Putting real thought into making your wife feel noticed, heard, and cared for — and making peace inside your own house your first priority — builds the home far more than winning any argument outside it."
           ],
           "myths": [
             {
@@ -1818,7 +1961,8 @@ window.BF_COURSE_DATA = {
           "prose": [
             "For a young woman: you’ll be the akeres habayis, the mainstay of the home, and the strength for that comes with the responsibility. The talks in the sources say it is largely through the woman of the house that a home becomes “a sanctuary in microcosm.” Making a home in that sense is a craft, not drudgery. An editor’s introduction to those talks isn’t quoted here as the talk.",
             "Tznius stays a language of dignity: “the King’s daughter who is within.” And the wedding itself should be rich in what matters spiritually, restrained in the extras, and pleasant, without fights.",
-            "Three mitzvos are especially given to Jewish women: family purity, a kosher kitchen, and Shabbos and Yom Tov candles. The practical details are learned with a rav at the right time. Here it’s enough to know what they’re for: they’re how a home becomes holy."
+            "Three mitzvos are especially given to Jewish women: family purity, a kosher kitchen, and Shabbos and Yom Tov candles. The practical details are learned with a rav at the right time. Here it’s enough to know what they’re for: they’re how a home becomes holy.",
+            "One practical shift for year one: don’t make him guess what helps you feel cared for, and don’t assume his quiet means he doesn’t care. Say clearly and kindly what you need, tell him specifically what you respect about him, and leave room for the fact that he’s wired differently than you are."
           ],
           "myths": [
             {
@@ -1887,6 +2031,27 @@ window.BF_COURSE_DATA = {
         "twistFact": "Now the answer you get is contempt: “You always make a fuss.”",
         "twistAsk": "What would you do differently than on one mismatched Friday?",
         "twistInsight": "Neither of you needs a dramatic speech. One honest apology — “I’m sorry I jumped the gun; I care more about how you feel tonight than about hosting” — protects the warmth of the home far more than winning the argument."
+      },
+      "decode": {
+        "id": "decode:9",
+        "accent": "aegean",
+        "kicker": "CONCEPT BREAKDOWN · CH. 09",
+        "title": "Autopilot vs. Deliberate Marriage",
+        "subtitle": "Good intentions aren’t a system. Couples who do well after the chuppah learn how the other side actually ticks.",
+        "rows": [
+          {
+            "term": "Why autopilot drifts",
+            "meaning": "Left on default, two people chase different needs — feeling respected and capable on one side, feeling cherished and heard on the other — and both end up feeling missed by someone trying hard."
+          },
+          {
+            "term": "Stop taking wiring personally",
+            "meaning": "One-off apologies are like taking Tylenol when you actually need glasses. Understanding why your spouse reacts differently turns friction into teamwork."
+          },
+          {
+            "term": "Repair in plain steps (G.I.V.E.)",
+            "meaning": "Keep brief daily warm check-ins, take turns on tender topics, and bring G.I.V.E. to tense evenings: Gentle tone, Interested, Validate first, Easy manner."
+          }
+        ]
       }
     }
   ],
@@ -2015,6 +2180,872 @@ window.BF_COURSE_DATA = {
       "title": "Exodus 25:8: “Make Me a sanctuary, that I may dwell among them”",
       "site": "Sefaria",
       "href": "https://www.sefaria.org/Exodus.25.8"
+    },
+    {
+      "title": "Mordechai Weinberger, LCSW — Mastering Relationships: The 4 Elements of Connecting with Anyone (ArtScroll / Shaar Press) — Understanding temperament differences (Fire, Water, Wind, Earth) and childhood survival patterns without turning them into blame.",
+      "site": "ArtScroll",
+      "href": "https://www.artscroll.com/Books/9781422619049.html"
+    },
+    {
+      "title": "Dr. Meir Wikler — 10 Minutes a Day to a Better Marriage: Getting Your Spouse to Understand You (ArtScroll) — Hands-on guide to structured 10-minute listening turns, paraphrasing without parroting, and handling tender topics calmly.",
+      "site": "Z. Berman Books",
+      "href": "https://zbermanbooks.com/ten-minutes-a-day-to-a-better-marriage"
+    },
+    {
+      "title": "Rabbi Aaron Laine — GPS (Guide · Purpose · Secret) For a Happier Marriage: What They Should Have Told Me! — Plain-spoken guide to why couples miss each other on autopilot and how to articulate needs and affirm your spouse clearly.",
+      "site": "Kehot Online",
+      "href": "https://store.kehotonline.com/mobile/prodinfo.asp?number=EO-GPSHM.P"
+    },
+    {
+      "title": "Rabbi Dr. Abraham J. Twerski, MD — The First Year of Marriage: Enhancing the Success of Your Marriage Right from the Start — and Even Before It Begins (ArtScroll; author-narrated audio series free on Spotify via Center For Greatness).",
+      "site": "Spotify Audio Series",
+      "href": "https://open.spotify.com/show/22gg3akyvXwGCwElsULtlG"
+    }
+  ],
+  "claritySheet": {
+    "eyebrow": "BUILDING FOREVER · CLARITY SHEET",
+    "title": "What to Remember When Dating Feels Loud",
+    "subtitle": "Keep this folded in a drawer or saved on your phone. Nothing here puts you in a box — it’s just the honest ground you already walked through.",
+    "anchorsTitle": "01 · FIVE THINGS WORTH REMEMBERING",
+    "anchors": [
+      {
+        "num": "01",
+        "head": "Choose a teammate, not a highlight reel.",
+        "body": "Dates show ninety minutes at your best. Marriage happens on tired Tuesdays — carpool, dishes, a tight month, a sick parent. Look closely at middos, kindness, honesty, and how they recover when a day goes sideways."
+      },
+      {
+        "num": "02",
+        "head": "Love grows after giving, not only before it.",
+        "body": "Genesis shows both Isaac (who married Rivka and then loved her) and Jacob (who loved Rachel first). Fireworks aren’t proof of a foundation, and calm isn’t proof that something is missing."
+      },
+      {
+        "num": "03",
+        "head": "Meshichas halev is a range, not an on/off switch.",
+        "body": "The heart counts — a match that only works on paper isn’t a marriage yet. Still, drawing of the heart can start quietly: respect in the mind (middos shebamoach) settling into warmth over time. Just don’t confuse quiet warmth with overriding a real inner no."
+      },
+      {
+        "num": "04",
+        "head": "Different isn’t wrong — and temperament isn’t character.",
+        "body": "Two upbringings bring two ideas of normal. Fire, Water, Wind, and Earth show care differently. Separate a different pace or family habit from cruelty, dishonesty, or control."
+      },
+      {
+        "num": "05",
+        "head": "Nobody gets 100% certainty in advance.",
+        "body": "Think clearly, ask honest questions, listen to people who actually know you, and leave room for bitachon. Replaying Date 3 twenty times at 2 AM isn’t clarity — it’s exhaustion."
+      }
+    ],
+    "groundCheckTitle": "02 · WHEN YOU’RE STUCK ON DATE 4 — OR ENGAGED",
+    "groundCheckIntro": "Run these five plain questions before you text the shadchan or spiral alone:",
+    "groundCheck": [
+      {
+        "q": "Is this fear about this person — or fear about getting married at all?",
+        "a": "Commitment makes almost everyone’s stomach drop at least once. Talk to a recently married friend who remembers what that week felt like."
+      },
+      {
+        "q": "If I take away my parents’, friends’, and shadchan’s voices for ten minutes, what do I actually notice?",
+        "a": "Notice how your shoulders feel around them: at ease and yourself, or walking on eggshells and performing?"
+      },
+      {
+        "q": "Am I looking at a real red flag (contempt, control, dishonesty, mocking my pace) — or an ordinary difference?",
+        "a": "Contempt and pressure are answers. Quietness, awkwardness, or different family habits are conversations."
+      },
+      {
+        "q": "Do I have at least a quiet openness that warmth could grow — or a genuine inner no / aversion?",
+        "a": "Calm respect with an open door deserves time. Persistent dread or disgust deserves to be taken seriously, even if everyone thinks they’re wonderful."
+      },
+      {
+        "q": "Who is the one grounded person who knows me well enough to help me think straight this week?",
+        "a": "Not five group chats. One wise mashpia, rav, mentor, or clinician — and if it’s a question of halacha, always a rav."
+      }
+    ]
+  },
+  "situationStages": [
+    {
+      "id": "all",
+      "label": "All 36"
+    },
+    {
+      "id": "before",
+      "label": "Before Dating"
+    },
+    {
+      "id": "early",
+      "label": "Dates 1–4"
+    },
+    {
+      "id": "serious",
+      "label": "Getting Serious"
+    },
+    {
+      "id": "engaged",
+      "label": "Engaged & Cold Feet"
+    },
+    {
+      "id": "family",
+      "label": "Family & Pressure"
+    }
+  ],
+  "realSituations": [
+    {
+      "id": "sit-01",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 6,
+      "tags": [
+        "ready",
+        "start",
+        "nervous",
+        "perfect",
+        "age",
+        "begin"
+      ],
+      "question": "How do I know I’m actually ready to start dating?",
+      "answer": [
+        "You don’t wait until you’re a finished product — nobody is at twenty or twenty-five. Readiness means you have a reasonably honest picture of your own strengths and weak spots, you can apologize without collapsing or blaming, and you actually want to build a life with another person rather than just escape being single.",
+        "If you’re waiting to feel zero nervousness before your first date, you’ll wait forever. Ask someone who knows you well — a mashpia, teacher, or older sibling — whether your baseline habits look steady enough to start."
+      ],
+      "sourceNote": "Ch. 01 & Ch. 06 · Baseline self vs. highlight reel"
+    },
+    {
+      "id": "sit-02",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 1,
+      "tags": [
+        "behind",
+        "friends",
+        "pressure",
+        "timeline",
+        "age",
+        "comparing",
+        "weddings"
+      ],
+      "question": "My friends are all getting engaged and I feel behind.",
+      "answer": [
+        "Standing at your fifth friend’s l’chaim in one semester can make twenty-one feel like forty. That ache is real, and pretending it doesn’t sting doesn’t help.",
+        "What does help is separating loneliness from panic. Panic makes people say yes to the wrong person just to get off the ride, or say no too fast out of burnout. Your timeline isn’t a group grade, and nobody gets extra credit for getting engaged first to the wrong teammate."
+      ],
+      "sourceNote": "Ch. 01 · Real purpose before the timeline"
+    },
+    {
+      "id": "sit-03",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 7,
+      "tags": [
+        "resume",
+        "profile",
+        "height",
+        "family",
+        "paper",
+        "list",
+        "superficial"
+      ],
+      "question": "What actually matters on a shidduch resume — and what’s mostly noise?",
+      "answer": [
+        "A resume can tell you basic direction: religious standards, life goals, what kind of home they want to build, and who knows them well enough to call. It cannot tell you how they speak when they’re tired, whether they laugh easily, or how they treat someone who can’t do anything for them.",
+        "Keep your real non-negotiables short and honest — character, hashkafa direction, integrity, emotional steadiness. Treat the rest (exact height, sibling count, school name) as preferences, not verdicts."
+      ],
+      "sourceNote": "Ch. 07 · Who gets picked first?"
+    },
+    {
+      "id": "sit-04",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 7,
+      "tags": [
+        "references",
+        "checking",
+        "research",
+        "questions",
+        "calls"
+      ],
+      "question": "How many references should I check, and what do I even ask?",
+      "answer": [
+        "Two or three honest calls beat ten polite ones. Skip generic questions like “Are they nice?” — everyone says yes to that. Ask specific, everyday ones: “How do they handle a bad week?” “What kind of person brings out their best?” “Are they easier to live with than people expect, or particular about certain things?”",
+        "Listen as much to the warmth and specificity of the answer as to the words. A friend who laughs and tells a real story is giving you far more information than someone reading adjectives off a list."
+      ],
+      "sourceNote": "Ch. 07 · Real research vs. gossip"
+    },
+    {
+      "id": "sit-05",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 6,
+      "tags": [
+        "flaws",
+        "anxiety",
+        "temper",
+        "therapy",
+        "baggage",
+        "working on myself"
+      ],
+      "question": "I still struggle with anxiety or a quick temper. Should I wait until I’m completely fixed?",
+      "answer": [
+        "Marriage isn’t a clinic that fixes untouched problems, and it also isn’t reserved for people with zero struggles. The line isn’t perfection — it’s ownership. Are you actively working on it with honest tools, a mentor, or a therapist, and can you name it calmly without making someone else pay for it?",
+        "If a struggle is running your daily life right now, take a few months to get real support first. If you’re steady and doing the work, you don’t have to wait for perfection to meet someone honest."
+      ],
+      "sourceNote": "Ch. 06 · Rabbi Dr. Twerski on self-worth & readiness"
+    },
+    {
+      "id": "sit-06",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 3,
+      "tags": [
+        "parents",
+        "family",
+        "hashkafa",
+        "expectations",
+        "disagree",
+        "different"
+      ],
+      "question": "My parents and I want completely different things in a match.",
+      "answer": [
+        "This happens far more often than people admit, and it usually comes from love mixed with two different eras of experience. Don’t turn it into a courtroom battle over a specific resume when tensions are already high.",
+        "Sit down on a calm Sunday afternoon and tell them plainly what kind of Shabbos table and home you actually picture yourself building. Listen to what they’re really trying to protect you from — often it’s stability or kindness underneath a surface detail. Bring a trusted rav or mentor into the conversation if you stay deadlocked."
+      ],
+      "sourceNote": "Ch. 03 · Leaving and building a home"
+    },
+    {
+      "id": "sit-07",
+      "stage": "before",
+      "stageLabel": "Before Dating",
+      "moduleNum": 6,
+      "tags": [
+        "burnout",
+        "tired",
+        "break",
+        "frustrated",
+        "exhausted",
+        "single",
+        "jaded"
+      ],
+      "question": "I’ve been dating for a while and I’m honestly burned out.",
+      "answer": [
+        "Dating while exhausted makes decent people look irritating and small awkward moments feel huge. Taking a planned two- or three-week breather — where you stop taking calls, see friends, sleep normally, and remember you have a life outside shidduchim — isn’t giving up. It’s basic maintenance.",
+        "Just put a real date on the calendar to step back in, so a breather stays a breather instead of quietly turning into hiding."
+      ],
+      "sourceNote": "Ch. 06 & Ch. 08 · Deciding in a state of calm"
+    },
+    {
+      "id": "sit-08",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 4,
+      "tags": [
+        "no spark",
+        "chemistry",
+        "date 1",
+        "date 2",
+        "boring",
+        "quiet",
+        "fireworks"
+      ],
+      "question": "Date 1 was fine — nice even — just no sparks. Should I go out again?",
+      "answer": [
+        "Usually, yes. First dates are weird by design: two nervous strangers trying to sound natural in a hotel lobby. Some of the best people you will ever meet take two or three meetings just to unclench and sound like themselves.",
+        "Unless there was a clear red flag, real disrespect, or genuine physical aversion, give a decent person a second — and often a third — date in a relaxed setting before you call it."
+      ],
+      "sourceNote": "Ch. 04 · Fireworks, or a foundation?"
+    },
+    {
+      "id": "sit-09",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 8,
+      "tags": [
+        "looks",
+        "attraction",
+        "physical",
+        "not attracted",
+        "appearance",
+        "shallow"
+      ],
+      "question": "Everything on paper is great, but I’m not sure about looks or physical attraction.",
+      "answer": [
+        "Be honest with yourself without beating yourself up. You are allowed to care about attraction — Torah doesn’t ask anyone to marry someone they find unappealing, and pretending looks don’t matter at all usually backfires later.",
+        "At the same time, distinguish between “not my movie-poster type” and “genuine turn-off.” Plenty of people grow far more attractive once you actually know their smile, voice, and kindness over three or four dates. If you’re neutral on Date 1, give it a fair chance; if you’re still feeling real aversion after a few dates, end it kindly and cleanly."
+      ],
+      "sourceNote": "Ch. 08 · The heart counts, and attraction can grow"
+    },
+    {
+      "id": "sit-10",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 4,
+      "tags": [
+        "chemistry",
+        "instant",
+        "sparks",
+        "fast",
+        "infatuation",
+        "head over heels",
+        "strong feelings"
+      ],
+      "question": "Instant chemistry on Date 1 — I feel like I already know them.",
+      "answer": [
+        "Enjoy it — it’s a gift when conversation flows right away. Just don’t mistake instant comfort for actual knowledge. After ninety minutes you know how they talk across a table; you don’t yet know how they handle disappointment, money, parents, or a hard week.",
+        "Keep your brain in the room alongside your excitement. Slow the emotional pace down enough to ask real questions and watch real behavior over time."
+      ],
+      "sourceNote": "Ch. 04 & Ch. 08 · Strong feeling, quiet mind"
+    },
+    {
+      "id": "sit-11",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 8,
+      "tags": [
+        "quiet",
+        "shy",
+        "element",
+        "awkward",
+        "silence",
+        "nervous",
+        "talk",
+        "water",
+        "earth"
+      ],
+      "question": "They’re really quiet on dates. Is that disinterest, shyness, or just how they’re wired?",
+      "answer": [
+        "Don’t guess on Date 1. People who lean more toward a steady “Water” or “Earth” temperament don’t narrate every thought out loud — especially when they’re nervous and trying not to say the wrong thing.",
+        "Try an activity date (a walk, mini-golf, museum) where silence feels natural instead of staring across a table. Watch whether they listen closely, remember what you said last time, and warm up over Dates 2–4. Quiet interest looks different from coldness."
+      ],
+      "sourceNote": "Ch. 08 · Mordechai Weinberger, Element vs. Red Flag"
+    },
+    {
+      "id": "sit-12",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 4,
+      "tags": [
+        "texting",
+        "phone",
+        "between dates",
+        "communication",
+        "pace",
+        "boundaries"
+      ],
+      "question": "How much should we be texting or calling between early dates?",
+      "answer": [
+        "Less than modern habits push you toward. Hours of late-night texting after Date 2 creates a fast illusion of intimacy before you actually know the person — and it makes stepping back much harder if things aren’t right.",
+        "Keep early communication simple: confirming plans, a brief warm thank-you, maybe a light check-in once things pick up around Date 4 or 5. Save the real conversations for when you can see each other’s faces."
+      ],
+      "sourceNote": "Ch. 04 · Keeping closeness paced with reality"
+    },
+    {
+      "id": "sit-13",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 3,
+      "tags": [
+        "topics",
+        "questions",
+        "money",
+        "religious",
+        "hashkafa",
+        "deep",
+        "when",
+        "kids"
+      ],
+      "question": "When do I bring up real topics — money, kids, religious level, where to live?",
+      "answer": [
+        "Date 1 and 2 are mostly to see if you enjoy sitting together and respect how they carry themselves. Around Dates 3 to 5, real life belongs on the table — not as a job-interview clipboard, just honest conversation about what you picture for Shabbos, chinuch, work, community, and family.",
+        "If you wait until Date 9 to discover you want completely different lives, both of you pay for the delay."
+      ],
+      "sourceNote": "Ch. 03 & Ch. 07 · Building a real home"
+    },
+    {
+      "id": "sit-14",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 6,
+      "tags": [
+        "red flag",
+        "comment",
+        "awkward",
+        "offended",
+        "mistake",
+        "second chance"
+      ],
+      "question": "They said one thing that rubbed me the wrong way. Red flag or awkward phrasing?",
+      "answer": [
+        "Nervous people say clunky things. One clumsy joke or poorly phrased comment isn’t automatically a character verdict — look at what happens when you gently clarify or bring it up.",
+        "If they listen, say “oh, that came out totally wrong, sorry,” and move on cleanly, that’s actually green-flag data. If they mock you for being sensitive, twist it back on you, or repeat the same jab, believe what you saw."
+      ],
+      "sourceNote": "Ch. 06 · Patterns vs. one-off awkwardness"
+    },
+    {
+      "id": "sit-15",
+      "stage": "early",
+      "stageLabel": "Dates 1–4",
+      "moduleNum": 8,
+      "tags": [
+        "overthinking",
+        "anxiety",
+        "replay",
+        "2am",
+        "obsessing",
+        "clarity",
+        "loops"
+      ],
+      "question": "I’m overthinking every pause and replaying the whole date at 2 AM.",
+      "answer": [
+        "There’s a big difference between a real question you still need answered and a conversation you’ve already replayed twenty times. At 2 AM your brain isn’t gathering new data — it’s just burning fuel.",
+        "Write down the one or two concrete questions you actually want to notice on the next date, close the notebook, and stop polling four friends about the same sentence. Clarity comes from calm observation, not interrogation."
+      ],
+      "sourceNote": "Ch. 08 · Replaying vs. real questions"
+    },
+    {
+      "id": "sit-16",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 8,
+      "tags": [
+        "mind vs heart",
+        "calm",
+        "normal",
+        "no spark",
+        "meshichas halev",
+        "qualities",
+        "feelings",
+        "middos shebamoach"
+      ],
+      "question": "My head sees great qualities, my heart feels calm and normal — not lit up. Is that enough?",
+      "answer": [
+        "This is one of the most common — and most honest — places to find yourself. Movies train us to expect constant butterflies, so when a good person feels steady and ordinary, it’s easy to panic and think something must be broken.",
+        "Look closely at what “calm” actually feels like in your chest. Do you look forward to seeing them, feel comfortable being yourself, and sense that warmth could genuinely grow in marriage? In Chassidic thought, meshichas halev (the drawing of the heart) is a range, not one movie-level voltage, and respect rooted in the mind (middos shebamoach) can steadily travel down into the heart. Calm respect with an open door is very different from feeling flat, drained, or wanting to leave early."
+      ],
+      "sourceNote": "Ch. 08 · Five ways dating feels · Meshichas halev & middos shebamoach"
+    },
+    {
+      "id": "sit-17",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 8,
+      "tags": [
+        "attraction",
+        "yellow flags",
+        "blind",
+        "chemistry",
+        "brakes",
+        "foundation",
+        "strong feelings"
+      ],
+      "question": "Strong attraction is pulling me forward, and I’m starting to explain away yellow flags.",
+      "answer": [
+        "Notice that you already caught yourself doing it — that honesty just saved you a lot of pain. Attraction is wonderful, and it is also terrible at reading fine print.",
+        "List the exact two or three things that made you pause — how they talk to waiters, a sharp streak when stressed, dodging direct questions — and bring them plainly to a mentor who isn’t swept up in your chemistry. If you can’t look at the yellow flags with the lights on now, they don’t get smaller after the chuppah."
+      ],
+      "sourceNote": "Ch. 04 & Ch. 08 · Strong feeling, quiet mind"
+    },
+    {
+      "id": "sit-18",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 8,
+      "tags": [
+        "everyone loves them",
+        "guilt",
+        "no",
+        "pressure",
+        "gut",
+        "break it off",
+        "wonderful"
+      ],
+      "question": "Everyone thinks they’re wonderful, and I still don’t want another date.",
+      "answer": [
+        "You don’t have to build a legal case against someone to say no. A person can have sterling references, a great family, and real middos — and still not be your spouse.",
+        "Check once with someone wise to make sure you aren’t bolting from ordinary fear or a silly surface detail. If you’ve checked honestly and your heart is still a clear no, take that no seriously. Your parents and the shadchan don’t live inside your marriage; you do."
+      ],
+      "sourceNote": "Ch. 08 · Letter 2 — taking a clear inner no seriously"
+    },
+    {
+      "id": "sit-19",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 3,
+      "tags": [
+        "upbringing",
+        "family",
+        "background",
+        "different",
+        "mismatch",
+        "culture",
+        "twerski"
+      ],
+      "question": "How do I tell if a gap between us is just two upbringings or a real mismatch?",
+      "answer": [
+        "Rabbi Dr. Twerski’s rule is simple: most upbringing differences — how loud Friday night is, how holidays are spent, whether people talk feelings out or keep them private — are neither right nor wrong. They just need honest air.",
+        "The real test isn’t whether you grew up identically. It’s what happens when you name a difference out loud: can both of you stay curious and look for a third way that becomes your own home, or does one side insist their parents’ way is the only real Torah way?"
+      ],
+      "sourceNote": "Ch. 03 · Rabbi Dr. Twerski, Two Upbringings, One Home"
+    },
+    {
+      "id": "sit-20",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 5,
+      "tags": [
+        "defensive",
+        "criticism",
+        "listening",
+        "argument",
+        "conflict",
+        "wikler"
+      ],
+      "question": "They get defensive whenever I bring up even a small frustration.",
+      "answer": [
+        "Pay close attention here, because how someone handles a small sting during dating is a preview of how hard conversations will go in year two. First check your own delivery: did it come out as an attack on their character, or a plain request?",
+        "If you brought something gently and they still routinely deflect, turn it back on you, or shut down, don’t shrug it off. Dr. Meir Wikler notes that hearing hurt without getting defensive is one of the core skills of marriage — nobody is perfect at it, and you still want to see real willingness to listen and repair."
+      ],
+      "sourceNote": "Ch. 05 · Dr. Meir Wikler, Taking Turns & Gottman Repair"
+    },
+    {
+      "id": "sit-21",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 7,
+      "tags": [
+        "breaking up",
+        "ending it",
+        "guilt",
+        "hurt",
+        "shadchan",
+        "kindness"
+      ],
+      "question": "I’m scared of hurting their feelings by ending it after six dates.",
+      "answer": [
+        "Drag it out for three more dates out of guilt and you hurt them far more than a clear, kind no today. You are not being cruel by being honest — you’re freeing both of you to meet the right person.",
+        "Keep it dignified, direct, and clean of unnecessary criticism. Around Date 6+, depending on your community’s norm, either a brief respectful phone call or a clear, warm message through the shadchan is best — never ghosting and never leaving false hope."
+      ],
+      "sourceNote": "Ch. 05 & Ch. 07 · Kindness without stringing someone along"
+    },
+    {
+      "id": "sit-22",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 6,
+      "tags": [
+        "past",
+        "disclosure",
+        "medical",
+        "therapy",
+        "secret",
+        "when to tell",
+        "rav"
+      ],
+      "question": "When should I share something personal from my past, health, or family?",
+      "answer": [
+        "Don’t spill your entire life story on Date 1, and don’t wait until the week before a l’chaim either. Anything that genuinely affects daily life, health, family, or trust belongs on the table once real seriousness is forming — before hearts are locked in, so the other person can say yes with open eyes.",
+        "Always check the exact timing and wording with a knowledgeable rav and a trusted mentor. Being honest at the right time builds trust; hiding something real breeds fear."
+      ],
+      "sourceNote": "Ch. 06 · Honesty & asking a rav on disclosure"
+    },
+    {
+      "id": "sit-23",
+      "stage": "serious",
+      "stageLabel": "Getting Serious",
+      "moduleNum": 8,
+      "tags": [
+        "sign",
+        "certainty",
+        "100%",
+        "bitachon",
+        "doubt",
+        "lots",
+        "sure",
+        "decide"
+      ],
+      "question": "I like them — I just wish I had a 100% sign from Above before saying yes.",
+      "answer": [
+        "Nobody gets a glowing sign in the sky, and the Rebbe’s letters explicitly reject drawing lots or hunting for omens to settle a shidduch. Real decisions happen with two hands at once: clear thinking on one side, and trusting G-d on the other.",
+        "If you’ve checked the basics honestly, feel real respect and a genuine beginning of warmth, and your trusted advisors see a solid match, waiting for 100% certainty usually just turns into paralysis."
+      ],
+      "sourceNote": "Ch. 08 · Clear thinking plus bitachon"
+    },
+    {
+      "id": "sit-24",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 8,
+      "featured": true,
+      "tags": [
+        "engaged",
+        "cold feet",
+        "no spark",
+        "attraction",
+        "team player",
+        "dull",
+        "meshichas halev",
+        "middos shebamoach",
+        "panic",
+        "scared",
+        "heart"
+      ],
+      "question": "I’m engaged. In my head they’re wonderful — a great person and teammate — but I have cold feet because I don’t feel strong attraction right now. What if it never comes?",
+      "answer": [
+        "First, breathe. You are not the first engaged person to wake up with this exact stomach drop — and having this fear doesn’t automatically mean you made a mistake, nor does it mean you should ignore it and force a smile.",
+        "Two things are true at once in the Rebbe’s letters on shidduchim. First, the heart genuinely counts — a marriage isn’t supposed to be a dry business partnership that only works on paper. Second, meshichas halev (the drawing of the heart) is a range, not one Hollywood voltage. In several letters, the Rebbe notes that sometimes the starting point isn’t intense emotion yet — it’s looking at this person honestly and seeing that you respect them, feel comfortable with them, and can genuinely see yourself growing to love them in marriage. Chassidic thought (the Rebbe Rashab’s teaching on middos shebamoach) describes how deep appreciation in the mind can genuinely trickle down into real warmth in the heart over time.",
+        "What you need right now isn’t more 2 AM spiraling — it’s one honest, calm conversation with a mashpia, rav, or experienced mentor who knows you well. Look gently at one clear question together: beneath the engagement panic, is there quiet comfort, respect, and fondness that feels dull mostly because you’re terrified of forever — or is there genuine dread, repulsion, or a steady inner no? One is normal engagement fear with real soil to grow on; the other deserves to be faced honestly before the chuppah, never buried."
+      ],
+      "sourceNote": "Ch. 08 · Eternal Joy letters on meshichas halev · Rebbe Rashab on middos shebamoach"
+    },
+    {
+      "id": "sit-25",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 8,
+      "tags": [
+        "jitters",
+        "cold feet",
+        "engaged",
+        "warning",
+        "panic",
+        "anxiety",
+        "normal"
+      ],
+      "question": "How do I tell normal engagement jitters apart from a real warning sign?",
+      "answer": [
+        "Normal jitters sound like: “Whoa, this is forever — am I really grown up enough for this? What if things change?” Notice the anxiety is about the size of marriage, and when you’re actually sitting calmly with your fiancé(e), your shoulders usually drop a bit.",
+        "A real warning sign is concrete and tied to who they are: lying, cruelty, mocking your feelings, controlling who you talk to, or a persistent feeling of shrinking whenever you’re around them. Jitters fade when you slow down and talk; character red flags get louder."
+      ],
+      "sourceNote": "Ch. 06 & Ch. 08 · Weight of marriage vs. red flags"
+    },
+    {
+      "id": "sit-26",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 5,
+      "tags": [
+        "fight",
+        "argument",
+        "engaged",
+        "spiral",
+        "conflict",
+        "repair",
+        "wedding"
+      ],
+      "question": "We had our first real fight since getting engaged, and now I’m spiraling.",
+      "answer": [
+        "One fight during engagement doesn’t mean the marriage is doomed — engagement packs high stakes, tired parents, and fifty logistics into a short window. Every healthy couple hits friction.",
+        "What matters is what happened afterward. Did both of you cool down, take turns actually listening without keeping score, and repair cleanly? If yes, you just learned something priceless about how you’ll handle hard evenings together. If it turned into contempt, name-calling, or stonewalling, bring that straight to your mentor now."
+      ],
+      "sourceNote": "Ch. 05 & Ch. 09 · Repair attempts & taking turns"
+    },
+    {
+      "id": "sit-27",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 3,
+      "tags": [
+        "wedding",
+        "stress",
+        "logistics",
+        "engaged",
+        "hall",
+        "magic",
+        "disappointed",
+        "twerski"
+      ],
+      "question": "Engagement feels way less magical than I pictured — mostly stress and wedding logistics.",
+      "answer": [
+        "Almost nobody tells you this ahead of time, so people think something is wrong with them: engagement is often harder than dating. Suddenly both families have opinions, guest lists get political, money gets awkward, and you still don’t live together yet.",
+        "Protect one evening a week where wedding logistics are banned — no florists, no seating charts, just walking or eating together like two normal people who actually like each other."
+      ],
+      "sourceNote": "Ch. 03 & Ch. 09 · Wedding prep vs. marriage prep"
+    },
+    {
+      "id": "sit-28",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 3,
+      "tags": [
+        "money",
+        "shabbos",
+        "upbringing",
+        "engaged",
+        "differences",
+        "in-laws",
+        "habits"
+      ],
+      "question": "My fiancé(e) handles money, Shabbos, or family time totally differently than my house did.",
+      "answer": [
+        "Good — you noticed it now instead of six months after the chuppah. Remember Rabbi Dr. Twerski’s anchor: different isn’t wrong. Neither of you has to copy-paste your parents’ house word for word.",
+        "Sit down calmly over coffee and sketch what your home will look like: how you’ll split holidays, how you’ll talk about spending before big purchases, what Friday afternoon feels like. You’re building a third culture — yours."
+      ],
+      "sourceNote": "Ch. 03 · Two Upbringings, One Home"
+    },
+    {
+      "id": "sit-29",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 8,
+      "tags": [
+        "dread",
+        "aversion",
+        "call off",
+        "break engagement",
+        "no",
+        "trapped",
+        "rav",
+        "scared"
+      ],
+      "question": "What if we’re engaged and I genuinely feel dread or aversion — not just nerves?",
+      "answer": [
+        "Please hear this clearly: a broken engagement hurts deeply for a season, and a wrong marriage hurts for decades. Never walk down the aisle because invitations are printed, deposits are paid, or you’re terrified of embarrassing your parents.",
+        "Don’t make an impulsive call at midnight, and don’t stay silent out of shame either. Speak immediately and honestly with a wise rav and a grounded clinician or mentor who will protect your clarity — not push you down the aisle to keep things tidy."
+      ],
+      "sourceNote": "Ch. 08 · Taking a real no seriously"
+    },
+    {
+      "id": "sit-30",
+      "stage": "engaged",
+      "stageLabel": "Engaged & Cold Feet",
+      "moduleNum": 9,
+      "tags": [
+        "before wedding",
+        "prepare",
+        "chuppah",
+        "year one",
+        "conversations",
+        "engaged",
+        "laine",
+        "wikler"
+      ],
+      "question": "We’re two months from the chuppah. What should we actually talk through besides the seating chart?",
+      "answer": [
+        "Four simple things save months of confusion in year one: (1) how each of you unwinds after a hard day, (2) how you want to bring up a hurt without starting a “tennis game” argument, (3) basic money habits and expectations, and (4) how often you picture visiting each set of parents.",
+        "Also agree on one mentor or rav both of you trust before you ever need one — it’s ten times easier to pick your team while skies are blue."
+      ],
+      "sourceNote": "Ch. 09 · Autopilot vs. Deliberate Marriage"
+    },
+    {
+      "id": "sit-31",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 8,
+      "tags": [
+        "parents",
+        "pressure",
+        "rush",
+        "pace",
+        "boundaries",
+        "family",
+        "worn out"
+      ],
+      "question": "My parents are pushing me to say yes (or no) faster than I’m ready.",
+      "answer": [
+        "Parents push when they’re scared — scared you’ll miss a great person, or scared you’ll get hurt. Recognizing their worry helps you answer with respect instead of anger, without handing over the steering wheel.",
+        "Say it plainly and warmly: “I hear how much you care, and I’m taking this seriously. I need another week to think clearly so my decision is real.” You never marry someone because a parent is worn out."
+      ],
+      "sourceNote": "Ch. 08 · Deciding in calm, not under pressure"
+    },
+    {
+      "id": "sit-32",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 7,
+      "tags": [
+        "nu",
+        "parents",
+        "roommates",
+        "privacy",
+        "questions",
+        "space",
+        "interrogation"
+      ],
+      "question": "Every time I come home from a date, I get the “Nu? How was it?” interrogation.",
+      "answer": [
+        "It’s almost funny how hard a parent can try to “give you space” while standing right by the kitchen counter waiting for a headline. Still, narrating a date the minute you walk through the door forces you to perform a verdict before you even know what you think.",
+        "Set a friendly house rule ahead of time: “I love that you care — give me until tomorrow morning to digest, and I’ll tell you how it went.” Same goes for curious roommates."
+      ],
+      "sourceNote": "Ch. 08 · Protecting quiet space to think"
+    },
+    {
+      "id": "sit-33",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 6,
+      "tags": [
+        "pressure",
+        "boundaries",
+        "mocking",
+        "pushing",
+        "control",
+        "red flag",
+        "pace"
+      ],
+      "question": "The other person is pushing past my pace or joking about me when I ask for time.",
+      "answer": [
+        "That isn’t passion — it’s data. Someone who genuinely cares about building a life with you wants you to arrive at yes freely and calmly, not worn down or cornered.",
+        "Notice the exact line from Module 8: if you ask for a few days and they keep pushing or mock the request in front of friends, the pressure itself is your answer."
+      ],
+      "sourceNote": "Ch. 06 & Ch. 08 · Lisa Twerski on control & Letter 2 twist"
+    },
+    {
+      "id": "sit-34",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 3,
+      "tags": [
+        "in-laws",
+        "families",
+        "tension",
+        "wedding",
+        "boundaries",
+        "home",
+        "click"
+      ],
+      "question": "Our families don’t really click during engagement — is that going to wreck our marriage?",
+      "answer": [
+        "Not if the two of you are on the same team. In-laws don’t have to become best friends; they just need basic civility and clear, respectful boundaries from both of you.",
+        "Remember Genesis 2:24 — “leave” comes before “cleave.” Each of you handles your own parents warmly and firmly, and neither of you vents to your family about your spouse in a way that poisons the well."
+      ],
+      "sourceNote": "Ch. 03 · Leave and cleave"
+    },
+    {
+      "id": "sit-35",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 3,
+      "tags": [
+        "enmeshed",
+        "parents",
+        "in-laws",
+        "boundaries",
+        "independence",
+        "leave and cleave",
+        "mom"
+      ],
+      "question": "My date seems overly close with a parent who weighs in on every single decision.",
+      "answer": [
+        "Warmth and kibbud av v’eim are beautiful — they’re a huge green flag when balanced with adulthood. What you’re watching for is whether they can actually form their own mind and protect your shared privacy.",
+        "Bring it up gently and watch what happens: do they recognize that marriage shifts a person’s primary loyalty to their spouse, or do they get defensive and treat any boundary as disloyalty? Check that clearly before engagement."
+      ],
+      "sourceNote": "Ch. 03 · Building a primary team of two"
+    },
+    {
+      "id": "sit-36",
+      "stage": "family",
+      "stageLabel": "Family & Pressure",
+      "moduleNum": 8,
+      "tags": [
+        "advisor",
+        "mashpia",
+        "rav",
+        "therapist",
+        "mentor",
+        "who to ask",
+        "help",
+        "guidance"
+      ],
+      "question": "Who should I actually talk to when I’m stuck — friends, parents, a mashpia, a rav, or a therapist?",
+      "answer": [
+        "Match the question to the right room. Practical halacha (negiah, yichud, disclosure obligations, engagement questions) goes to a rav. Personal clarity, emotional patterns, and knowing yourself go to a wise mashpia or mentor who actually knows you — and to a good therapist when anxiety, trauma, or recurring loops keep hijacking your judgment.",
+        "What rarely helps is crowdsourcing your dating life across six group chats. Pick one or two steady voices and let them really know the whole picture."
+      ],
+      "sourceNote": "Ch. 08 & Course Epilogue · Matching the question to the right advisor"
     }
   ]
 };
