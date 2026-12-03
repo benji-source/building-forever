@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Building Forever — 9-Chapter Pre-Shidduchim Course</title>
+  <meta name="description" content="Building Forever: a complete 9-chapter self-paced pre-shidduchim course for young Jewish men and women. Torah depth, clinical relationship science, interactive dilemmas, and a printable personal Compass." />
+  <meta property="og:title" content="Building Forever — The part the movies skip" />
+  <meta property="og:description" content="A 9-chapter self-paced pre-shidduchim course for young men and women — grounded in classical Jewish wisdom and clinical relationship science." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F8F6F0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F8F6F0'/%3E%3Crect x='4' y='5' width='7' height='22' fill='%23152328'/%3E%3Crect x='14' y='5' width='7' height='22' fill='%231E5B69'/%3E%3Cpath d='M4 27 H28' stroke='%23152328' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="desk-layout">
+    <!-- Desktop Editorial Side Placard (hidden on mobile < 920px and hidden in print) -->
+    <aside class="desk-placard no-print" aria-label="Course overview and navigation">
+      <div class="placard-top">
+        <div class="placard-kicker">
+          <span class="dot-vermilion" aria-hidden="true"></span>
+          <span>9-CHAPTER SELF-PACED COURSE · BOTH TRACKS</span>
+        </div>
+        <h1 class="placard-title">Building<br />Forever</h1>
+        <p class="placard-sub"><em>The part the movies skip.</em></p>
+        <p class="placard-copy">
+          Nine self-paced chapters (~6–8 min each) for young Jewish men and women before shidduchim. Classical Jewish wisdom harmonized with clinical relationship science — zero lectures, zero fluff.
+        </p>
+      </div>
+
+      <div class="placard-section">
+        <div class="placard-label">PROGRESS</div>
+        <div class="placard-progress-wrap">
+          <div class="placard-progress-row mono">
+            <span id="placardProgressText">0 / 9 CHAPTERS</span>
+            <span id="placardProgressPct">0%</span>
+          </div>
+          <div class="progress-rail" aria-hidden="true">
+            <div class="progress-fill" id="placardProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="placard-section">
+        <div class="placard-label">COURSE SECTIONS</div>
+        <nav class="placard-nav" aria-label="Jump to course section">
+          <button type="button" class="placard-nav-btn is-active" data-goto="1">
+            <span class="mono">01</span>
+            <span>Opening &amp; Track</span>
+          </button>
+          <button type="button" class="placard-nav-btn" data-goto="2">
+            <span class="mono">02</span>
+            <span>The Shift (Kinetic)</span>
+          </button>
+          <button type="button" class="placard-nav-btn" data-goto="3">
+            <span class="mono">03</span>
+            <span>All 9 Chapters</span>
+          </button>
+          <button type="button" class="placard-nav-btn" data-goto="4">
+            <span class="mono">04</span>
+            <span>Chapter Reader</span>
+          </button>
+          <button type="button" class="placard-nav-btn" data-goto="5">
+            <span class="mono">05</span>
+            <span>My Compass</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="placard-section">
+        <div class="placard-label">ACTIVE TRACK</div>
+        <div class="placard-track-row" role="group" aria-label="Select track">
+          <button type="button" class="placard-track-btn" data-track-pick="men">Young Man</button>
+          <button type="button" class="placard-track-btn" data-track-pick="women">Young Woman</button>
+        </div>
+      </div>
+
+      <div class="placard-footer">
+        <div class="swatch-strip" aria-label="Design system palette">
+          <span class="swatch" style="--sw:#F8F6F0" title="Bone Paper #F8F6F0"></span>
+          <span class="swatch" style="--sw:#1E5B69" title="Aegean Blue-Teal #1E5B69"></span>
+          <span class="swatch" style="--sw:#D45F39" title="Buttercream #DCECEB"></span>
+          <span class="swatch" style="--sw:#222222" title="Charcoal Slate #222222"></span>
+          <span class="swatch" style="--sw:#152328" title="Ink Black #152328"></span>
+        </div>
+        <p class="placard-meta mono">PRIVATE IN THIS BROWSER · ZERO SIGN-IN</p>
+      </div>
+    </aside>
+
+    <!-- Primary Mobile-First Editorial App Frame -->
+    <div class="app-stage">
+      <div class="app-shell" id="appShell">
+        <!-- Sticky Swiss Masthead -->
+        <header class="masthead no-print">
+          <button type="button" class="brand-mark" id="brandHomeBtn" aria-label="Building Forever home">
+            <svg class="brand-svg" viewBox="0 0 28 24" width="22" height="19" aria-hidden="true">
+              <rect x="1" y="2" width="5" height="20" fill="#152328"/>
+              <rect x="10" y="2" width="5" height="20" fill="#D45F39"/>
+              <path d="M1 22 H27" stroke="#152328" stroke-width="2"/>
+              <path d="M18 14 A6 6 0 0 1 27 14" fill="none" stroke="#152328" stroke-width="2"/>
+            </svg>
+            <span class="brand-name">BUILDING FOREVER</span>
+          </button>
+
+          <div class="masthead-right">
+            <button type="button" class="track-pill mono" id="mastheadTrackBtn" aria-label="Switch active track">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span id="mastheadTrackLabel">MEN</span>
+            </button>
+            <span class="step-counter mono" id="topCounter">01 / 05</span>
+          </div>
+        </header>
+
+        <!-- Slim Course Progress Strip -->
+        <div class="course-progress-strip no-print" aria-label="Course completion progress">
+          <div class="cps-meta mono">
+            <span id="cpsLabel">0 / 9 CHAPTERS · ~6–8 MIN EACH</span>
+            <button type="button" class="cps-compass-link mono" data-goto="5">MY COMPASS ↗</button>
+          </div>
+          <div class="progress-rail">
+            <div class="progress-fill" id="cpsFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Screen Viewport -->
+        <main class="screen-viewport" id="screenViewport">
+
+          <!-- ============================================================
+               SCREEN 01 — OPENING POSTER & TRACK SELECTOR
+               ============================================================ -->
+          <section class="screen is-active" id="screen-1" data-screen="1" aria-label="Opening cover and track selector">
+            <div class="poster-card" id="coverPoster">
+              <div class="poster-meta-bar mono">
+                <span>9-CHAPTER COURSE · BOTH TRACKS</span>
+                <button type="button" class="motion-toggle mono" id="coverMotionBtn" aria-pressed="false">
+                  <span id="coverMotionLabel">LOOP ON</span>
+                </button>
+              </div>
+
+              <!-- Fixed Saul Bass / Bauhaus Kinetic Silhouettes: Clean geometric heads & architectural coats (zero lumpy hair or hat nub) -->
+              <div class="poster-stage" role="img" aria-label="Saul Bass architectural poster: two crisp mid-century silhouettes facing each other beneath a warm buttercream Bauhaus arch">
+                <svg class="saul-bass-svg" viewBox="0 0 360 278" preserveAspectRatio="xMidYMid slice">
+                  <!-- Upper Vermilion Field -->
+                  <rect x="0" y="0" width="360" height="172" fill="#1E5B69" />
+                  <!-- Lower Warm Bone Ground -->
+                  <rect x="0" y="172" width="360" height="106" fill="#F8F6F0" />
+                  <!-- Subtle Buttercream Bauhaus Half-Sun / Arch -->
+                  <g class="sb-arch">
+                    <path d="M 88 172 A 92 92 0 0 1 272 172 Z" fill="#DCECEB" opacity="0.94" />
+                    <path d="M 118 172 A 62 62 0 0 1 242 172" fill="none" stroke="#152328" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <line x1="180" y1="80" x2="180" y2="172" stroke="#152328" stroke-opacity="0.16" stroke-width="1.2" />
+                  </g>
+                  <!-- Hairline Horizon Rule -->
+                  <line x1="0" y1="172" x2="360" y2="172" stroke="#152328" stroke-width="1.6" />
+                  <!-- Architectural Drafting Grid Lines on Ground -->
+                  <line x1="180" y1="172" x2="180" y2="278" stroke="#152328" stroke-opacity="0.16" stroke-width="1" />
+                  <line x1="0" y1="208" x2="360" y2="208" stroke="#152328" stroke-opacity="0.12" stroke-width="1" />
+                  <line x1="0" y1="244" x2="360" y2="244" stroke="#152328" stroke-opacity="0.12" stroke-width="1" />
+
+                  <!-- Left Silhouette (Young Man: crisp geometric sphere head + tailored architectural coat, zero awkward hat bump) -->
+                  <g class="sb-fig-left">
+                    <polygon points="86,172 114,172 44,278 -6,278" fill="#152328" opacity="0.18" />
+                    <circle cx="100" cy="106" r="10.2" fill="#152328" />
+                    <path d="M96.5 117.5 L103.5 117.5 L115.5 121.5 C117.6 122.3 118.5 124.2 118.3 127 L115.5 172 L84.5 172 L81.7 127 C81.5 124.2 82.4 122.3 84.5 121.5 Z" fill="#152328" />
+                  </g>
+
+                  <!-- Right Silhouette (Young Woman: crisp geometric sphere head + graceful mid-century A-line cloak, zero hair blob) -->
+                  <g class="sb-fig-right">
+                    <polygon points="246,172 274,172 366,278 316,278" fill="#152328" opacity="0.18" />
+                    <circle cx="260" cy="108" r="9.8" fill="#152328" />
+                    <path d="M256.8 119 L263.2 119 L271.5 123 C273.2 124 274.2 125.8 274.6 128.4 L282 172 L238 172 L245.4 128.4 C245.8 125.8 246.8 124 248.5 123 Z" fill="#152328" />
+                  </g>
+
+                  <!-- Geometric Center Bridge Line -->
+                  <line class="sb-bridge" x1="126" y1="143" x2="234" y2="143" stroke="#152328" stroke-width="2" />
+                  <circle class="sb-node-l" cx="126" cy="143" r="3.5" fill="#F8F6F0" stroke="#152328" stroke-width="1.5" />
+                  <circle class="sb-node-r" cx="234" cy="143" r="3.5" fill="#F8F6F0" stroke="#152328" stroke-width="1.5" />
+                </svg>
+              </div>
+
+              <div class="poster-headline-block">
+                <h2 class="poster-h1">BUILDING<br />FOREVER</h2>
+                <p class="poster-subtitle serif-italic">The part the movies skip.</p>
+                <p class="poster-lead">
+                  A 9-chapter self-paced course before shidduchim — 6 to 8 minutes per chapter, built around real dilemmas, Torah sources, and clinical relationship science.
+                </p>
+              </div>
+            </div>
+
+            <!-- Resume Banner (only visible when learner has already made progress) -->
+            <div class="resume-banner" id="homeResumeBanner" hidden>
+              <div class="resume-copy">
+                <span class="mono resume-kicker">PICK UP WHERE YOU LEFT OFF</span>
+                <span class="resume-title" id="homeResumeLabel">Module 01 · Young Man Track</span>
+              </div>
+              <button type="button" class="btn-resume mono" id="homeResumeBtn">RESUME →</button>
+            </div>
+
+            <!-- Two-Track Selector Cards (FIXED pure-Bauhaus geometric emblems — ZERO sad-face curves!) -->
+            <div class="track-picker-block">
+              <div class="block-kicker mono">CHOOSE YOUR TRACK</div>
+              <div class="track-grid" role="radiogroup" aria-label="Course track">
+                <button type="button" class="track-card is-selected" data-track-pick="men" role="radio" aria-checked="true">
+                  <div class="track-card-top">
+                    <!-- Pure Bauhaus Twin Pillars & Keystone Emblem -->
+                    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                      <rect x="4" y="4" width="24" height="5" fill="currentColor"/>
+                      <rect x="5" y="12" width="8.5" height="14" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <rect x="18.5" y="12" width="8.5" height="14" fill="currentColor"/>
+                      <line x1="4" y1="28" x2="28" y2="28" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="mono track-idx">TRACK A</span>
+                  </div>
+                  <div class="track-card-title">Young Man</div>
+                  <div class="track-card-desc">Purpose, strength, giving, and the home you’re building before you meet her.</div>
+                </button>
+
+                <button type="button" class="track-card" data-track-pick="women" role="radio" aria-checked="false">
+                  <div class="track-card-top">
+                    <!-- Pure Bauhaus Radiant Geometric Diamond & Hearth Baseline (ZERO face/downward arc!) -->
+                    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                      <polygon points="16,3 28,15 16,27 4,15" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                      <polygon points="16,9.5 21.5,15 16,20.5 10.5,15" fill="currentColor"/>
+                      <line x1="6" y1="28.5" x2="26" y2="28.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="mono track-idx">TRACK B</span>
+                  </div>
+                  <div class="track-card-title">Young Woman</div>
+                  <div class="track-card-desc">Dignity, discernment, standing across from him, and a home with your voice in it.</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="screen-cta-bar">
+              <button type="button" class="btn-primary" id="homeStartBtn" data-goto="2">
+                <span>Start the Course</span>
+                <span class="btn-arrow mono" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-ghost mono" data-goto="3">Jump to all 9 chapters</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 02 — INTERACTIVE KINETIC CONCEPT MOMENT
+               ============================================================ -->
+          <section class="screen" id="screen-2" data-screen="2" aria-label="Interactive kinetic concept moment">
+            <div class="screen-header-strip">
+              <div>
+                <div class="mono eyebrow">BEFORE CHAPTER 01 · ONE IDEA</div>
+                <h2 class="screen-title">From Fireworks to <span class="serif-italic">Teammate</span></h2>
+              </div>
+              <span class="mono badge-outline">DRAG</span>
+            </div>
+
+            <!-- Interactive Saul Bass SVG Stage (FIXED clean modernist silhouettes) -->
+            <div class="kinetic-stage" id="kineticStage">
+              <svg class="kinetic-svg" id="kineticSvg" viewBox="0 0 360 246" role="img" aria-label="Interactive silhouette illustration shifting from distance to teammate">
+                <rect id="kBgRect" x="0" y="0" width="360" height="246" fill="#1E5B69" />
+                <rect id="kGroundRect" x="0" y="172" width="360" height="74" fill="#F8F6F0" />
+                <line x1="0" y1="172" x2="360" y2="172" stroke="#152328" stroke-width="1.6" />
+
+                <!-- Bauhaus Blueprint Grid & Locking Arch (fades IN as slider -> 100) -->
+                <g id="kArchGroup" opacity="0">
+                  <rect x="86" y="40" width="188" height="132" fill="none" stroke="#152328" stroke-opacity="0.18" stroke-width="1" />
+                  <line x1="180" y1="22" x2="180" y2="246" stroke="#152328" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 3" />
+                  <path d="M 96 172 A 84 84 0 0 1 264 172 Z" fill="#DCECEB" />
+                  <path d="M 96 172 A 84 84 0 0 1 264 172" fill="none" stroke="#152328" stroke-width="2.5" />
+                  <path d="M 122 172 A 58 58 0 0 1 238 172" fill="none" stroke="#D45F39" stroke-width="1.8" />
+                  <rect x="168" y="76" width="24" height="12" fill="#D45F39" />
+                </g>
+
+                <!-- Fireworks Jagged Geometric Sparks (fades OUT as slider -> 100) -->
+                <g id="kSparksGroup" opacity="1">
+                  <polygon points="180,30 185,50 205,42 191,58 212,66 190,70 196,90 180,75 164,90 170,70 148,66 169,58 155,42 175,50" fill="#DCECEB" opacity="0.95" />
+                  <line x1="138" y1="64" x2="112" y2="44" stroke="#F8F6F0" stroke-width="1.5" />
+                  <line x1="222" y1="64" x2="248" y2="44" stroke="#F8F6F0" stroke-width="1.5" />
+                  <circle cx="116" cy="88" r="3" fill="#DCECEB" />
+                  <circle cx="244" cy="88" r="3" fill="#DCECEB" />
+                </g>
+
+                <!-- Dynamic Shadows -->
+                <polygon id="kShadowLeft" points="50,172 78,172 -12,246 -48,246" fill="#152328" opacity="0.22" />
+                <polygon id="kShadowRight" points="282,172 310,172 408,246 372,246" fill="#152328" opacity="0.22" />
+
+                <!-- Left Clean Modernist Silhouette -->
+                <g id="kFigLeft" transform="translate(0, 0)">
+                  <circle cx="64" cy="108" r="10.2" fill="#152328" />
+                  <path d="M60.5 119.5 L67.5 119.5 L79.5 123.5 C81.6 124.3 82.5 126.2 82.3 129 L79.5 172 L48.5 172 L45.7 129 C45.5 126.2 46.4 124.3 48.5 123.5 Z" fill="#152328" />
+                </g>
+
+                <!-- Right Clean Modernist Silhouette -->
+                <g id="kFigRight" transform="translate(0, 0)">
+                  <circle cx="296" cy="110" r="9.8" fill="#152328" />
+                  <path d="M292.8 121 L299.2 121 L307.5 125 C309.2 126 310.2 127.8 310.6 130.4 L318 172 L274 172 L281.4 130.4 C281.8 127.8 282.8 126 284.5 125 Z" fill="#152328" />
+                </g>
+
+                <!-- Tension / Connection Line -->
+                <line id="kLinkLine" x1="88" y1="145" x2="272" y2="145" stroke="#152328" stroke-width="1.8" stroke-dasharray="6 6" />
+              </svg>
+
+              <div class="kinetic-caption-box">
+                <div class="mono kinetic-mode-label" id="kModeLabel">00 · HOLLYWOOD FIREWORKS</div>
+                <p class="kinetic-caption-text" id="kCaptionText">
+                  Movies treat marriage like lightning: it hits you, you fall, and the credits roll right before real life starts.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Slider & Quick Presets -->
+            <div class="slider-panel">
+              <div class="slider-presets">
+                <button type="button" class="preset-pill is-active mono" id="presetFireworks" data-slider-preset="0">FIREWORKS</button>
+                <button type="button" class="preset-pill mono" id="presetTeammate" data-slider-preset="100">TEAMMATE</button>
+              </div>
+
+              <label class="sr-only" for="kineticSlider">Shift visual from fireworks to choosing a teammate</label>
+              <input type="range" id="kineticSlider" class="swiss-range" min="0" max="100" value="0" step="1" />
+
+              <div class="slider-scale mono">
+                <span>0% · SPARK</span>
+                <span id="kineticPercent">0%</span>
+                <span>100% · FOUNDATION</span>
+              </div>
+            </div>
+
+            <div class="screen-cta-bar">
+              <button type="button" class="btn-primary" id="startMod1Btn">
+                <span>Begin Chapter 01</span>
+                <span class="btn-arrow mono" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-ghost mono" data-goto="3">Browse all 9 chapters</button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 03 — COMPLETE 9-CHAPTER CURRICULUM MAP
+               ============================================================ -->
+          <section class="screen" id="screen-3" data-screen="3" aria-label="Complete nine-chapter curriculum">
+            <div class="screen-header-strip">
+              <div>
+                <div class="mono eyebrow">9-CHAPTER SELF-PACED COURSE · ~6–8 MIN EACH</div>
+                <h2 class="screen-title">The Complete <span class="serif-italic">Curriculum</span></h2>
+              </div>
+              <span class="mono badge-vermilion" id="mapCompleteBadge">0 / 9 DONE</span>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter chapters by arc">
+              <button type="button" class="filter-pill is-active" data-mod-filter="all" role="tab" aria-selected="true">All 09</button>
+              <button type="button" class="filter-pill" data-mod-filter="foundation" role="tab" aria-selected="false">Foundation 1–3</button>
+              <button type="button" class="filter-pill" data-mod-filter="love" role="tab" aria-selected="false">Love &amp; Self 4–6</button>
+              <button type="button" class="filter-pill" data-mod-filter="deciding" role="tab" aria-selected="false">Deciding 7–9</button>
+            </div>
+
+            <!-- Hairline-Divided Neo-Swiss 9-Chapter List (ALL 9 LIVE) -->
+            <div class="module-list" id="moduleList" aria-live="polite"></div>
+
+            <!-- My Compass Card at Footer of Map -->
+            <div class="compass-teaser-card">
+              <div>
+                <div class="mono eyebrow">GRAND FINALE · PRINTABLE 1-PAGE SUMMARY</div>
+                <h3 class="compass-teaser-title">My Building Forever Compass</h3>
+                <p class="compass-teaser-copy">Compiles your Gut-Check shifts and written reflections across all 9 chapters into one private page you can save or bring to a mentor or therapist.</p>
+              </div>
+              <button type="button" class="btn-primary" data-goto="5">
+                <span>Open My Compass</span>
+                <span class="btn-arrow mono" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 04 — INTERACTIVE CHAPTER READER (ALL 9 CHAPTERS)
+               ============================================================ -->
+          <section class="screen" id="screen-4" data-screen="4" aria-label="Interactive chapter reader">
+            <!-- Compact 9-Chapter Pill Strip -->
+            <nav class="chapter-strip no-print" id="chapterStrip" aria-label="Switch chapter 1 through 9"></nav>
+
+            <!-- Editorial Reading Article -->
+            <article class="reader-article" id="readerArticle">
+              <header class="reader-head">
+                <div class="reader-meta-row">
+                  <span class="mono reader-num" id="rModNum">MODULE 01 OF 09</span>
+                  <span class="mono reader-track-badge" id="rTrackBadge">YOUNG MAN TRACK</span>
+                </div>
+                <div class="reader-submeta mono">
+                  <span id="rReadTime">~6 MIN CHAPTER</span>
+                  <span id="rDonePill" class="done-pill" hidden>✓ COMPLETED</span>
+                </div>
+                <h2 class="reader-title" id="rTitle">There Is a Creator, and You Have a Purpose</h2>
+                <p class="reader-hook" id="rHook"></p>
+              </header>
+
+              <!-- BEAT 1: GUT-CHECK SLIDER (BEFORE READING) -->
+              <section class="beat-card gut-check-card" id="rGutCheckBox" aria-label="Before reading gut-check slider">
+                <div class="beat-head">
+                  <span class="mono beat-tag">BEAT 01 · GUT-CHECK BEFORE READING</span>
+                  <span class="mono gut-status" id="rGutStatus">1 TAP TO LOG</span>
+                </div>
+                <p class="gut-question" id="rGutQuestion"></p>
+                <label class="sr-only" for="rGutSlider">Gut check belief slider</label>
+                <input type="range" id="rGutSlider" class="swiss-range" min="0" max="100" value="50" step="1" />
+                <div class="gut-poles mono">
+                  <span id="rGutLeft">Left</span>
+                  <span class="gut-val-badge" id="rGutVal">50%</span>
+                  <span id="rGutRight">Right</span>
+                </div>
+              </section>
+
+              <!-- BEAT 2: BESPOKE GEOMETRIC VISUAL + FULL ESSAY + TRACK CALLOUT + MYTH CARDS -->
+              <figure class="bauhaus-figure" id="rDiagramWrap">
+                <div class="bauhaus-diagram-stage" id="rDiagramStage"></div>
+                <figcaption class="bauhaus-caption mono" id="rDiagramCaption"></figcaption>
+              </figure>
+
+              <div class="reader-prose" id="rProse"></div>
+
+              <div class="track-callout" id="rTrackCallout">
+                <div class="track-callout-head">
+                  <span class="mono" id="rTrackCalloutLabel">FOR A YOUNG MAN</span>
+                  <button type="button" class="inline-switch mono" id="rInlineTrackSwitch">Switch track ⇄</button>
+                </div>
+                <div id="rTrackCalloutBody"></div>
+              </div>
+
+              <!-- Interactive Tap-to-Flip Myth Cards (ALL myths for this module + track) -->
+              <section class="myths-section" aria-label="Common myths tap to flip">
+                <div class="section-label-row">
+                  <span class="mono section-kicker">BEAT 02 · TAP TO FLIP MYTHS</span>
+                  <span class="mono section-count" id="rMythCount">0 CARDS</span>
+                </div>
+                <div class="myth-stack" id="rMythStack"></div>
+              </section>
+
+              <!-- BEAT 3: INTERACTIVE PRACTICE BEAT (Dilemma + Twist / Green-Red Flags Sorter / Two-Letter Comparison) -->
+              <section class="practice-section" id="rPracticeSection" aria-label="Interactive practice"></section>
+
+              <!-- MODULE 9 BONUS: FINAL AFTER GUT-CHECK SHIFT (only shown on Module 9) -->
+              <section class="after-shift-box" id="rAfterShiftBox" hidden aria-label="Post-course gut-check update">
+                <div class="beat-head">
+                  <span class="mono beat-tag">BEFORE → AFTER CHECK-IN</span>
+                  <span class="mono">UPDATES YOUR COMPASS</span>
+                </div>
+                <h3 class="after-shift-title">Where do you stand now after all 9 chapters?</h3>
+                <p class="after-shift-copy">Adjust any slider below to see how your perspective shifted from where you started. Your Before → After bars appear automatically in My Compass.</p>
+                <div id="rAfterSlidersList" class="after-sliders-list"></div>
+              </section>
+
+              <!-- BEAT 4: ONE SHARP QUIET REFLECTION BOX -->
+              <section class="reflection-box" id="rReflectionBox" aria-label="Quiet reflection">
+                <div class="reflection-head">
+                  <span class="mono">BEAT 04 · QUIET REFLECTION</span>
+                  <span class="mono save-status" id="rSaveStatus" role="status" aria-live="polite">NOT SAVED YET</span>
+                </div>
+                <label class="reflection-prompt" for="rReflectionInput" id="rReflectionPrompt"></label>
+                <textarea id="rReflectionInput" rows="4" placeholder="Write a few honest lines for yourself..."></textarea>
+                <div class="save-error-banner" id="rSaveErrorBanner" role="alert" aria-live="assertive" hidden></div>
+                <p class="reflection-privacy" id="rReflectionPrivacy">Saved in this browser only — someone using the same browser profile can reopen saved notes.</p>
+              </section>
+
+              <!-- COLLAPSED GO DEEPER (SOURCES & CLINICAL NOTES) ACCORDION -->
+              <div class="sources-accordion">
+                <button type="button" class="accordion-trigger" id="rSourcesBtn" aria-expanded="false" aria-controls="rSourcesPanel">
+                  <span>
+                    <span class="mono acc-kicker">GO DEEPER · COLLAPSED BY DEFAULT</span>
+                    <span class="acc-title" id="rSourcesCount">Sources, Classical Texts &amp; Clinical Notes</span>
+                  </span>
+                  <span class="acc-plus mono" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" id="rSourcesPanel" hidden>
+                  <div id="rClinicalBlock" class="clinical-drawer-block" hidden>
+                    <div class="mono drawer-subhead">CLINICAL RELATIONSHIP SCIENCE</div>
+                    <ul class="clinical-list" id="rClinicalList"></ul>
+                  </div>
+                  <div class="mono drawer-subhead">CLASSICAL TORAH, THINKERS &amp; LETTERS</div>
+                  <p class="acc-note">
+                    Exact quotes and direct links — including Torah, Talmud, Rambam, Rav Dessler, Rabbi Dr. Abraham Twerski, Rabbi Jonathan Sacks, and Chassidic letters from the Rebbe.
+                  </p>
+                  <ul class="source-list" id="rSourcesList"></ul>
+                </div>
+              </div>
+
+              <!-- KEY POINTS & TAKEAWAY -->
+              <div class="takeaway-bar">
+                <span class="mono takeaway-kicker">ONE LINE TO KEEP</span>
+                <p class="takeaway-line" id="rTakeaway"></p>
+              </div>
+
+              <!-- ORDINARY CONTINUE PATH CTA -->
+              <div class="reader-continue-bar no-print">
+                <button type="button" class="btn-secondary mono" id="rPrevModBtn">← PREV</button>
+                <button type="button" class="btn-primary reader-next-btn" id="rNextModBtn">
+                  <span id="rNextModLabel">Mark Complete &amp; Continue to Module 02</span>
+                  <span class="btn-arrow mono" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 05 — MY BUILDING FOREVER COMPASS (PRINTABLE 1-PAGE FINALE)
+               ============================================================ -->
+          <section class="screen" id="screen-5" data-screen="5" aria-label="My Building Forever Compass">
+            <div class="compass-sheet" id="compassSheet">
+              <header class="compass-header">
+                <div>
+                  <div class="mono eyebrow">PERSONAL KEEPSAKE · PRIVATE TO THIS BROWSER</div>
+                  <h2 class="screen-title">My Building Forever <span class="serif-italic">Compass</span></h2>
+                </div>
+                <div class="compass-meta-badges mono">
+                  <span class="badge-outline" id="cTrackBadge">YOUNG MAN TRACK</span>
+                  <span class="badge-vermilion" id="cProgressBadge">0 / 9 COMPLETE</span>
+                </div>
+              </header>
+
+              <p class="compass-intro" id="cEpilogueIntro"></p>
+
+              <div class="compass-actions no-print">
+                <button type="button" class="btn-primary" id="cPrintBtn">
+                  <span>Print / Save 1-Page PDF</span>
+                  <span class="btn-arrow mono" aria-hidden="true">⎙</span>
+                </button>
+                <button type="button" class="btn-ghost mono" data-goto="3">Back to 9 chapters</button>
+              </div>
+
+              <!-- Section 1: Gut-Check Before -> After Belief Shifts -->
+              <section class="compass-block" aria-label="Before and after belief shifts">
+                <div class="compass-block-head">
+                  <span class="mono">01 · MY GUT-CHECK SHIFTS (BEFORE → NOW)</span>
+                </div>
+                <div id="cShiftsList" class="compass-shifts-list"></div>
+              </section>
+
+              <!-- Section 2: Personal Written Reflections across Modules 1-9 -->
+              <section class="compass-block" aria-label="Your written reflections">
+                <div class="compass-block-head">
+                  <span class="mono">02 · MY WRITTEN REFLECTIONS (CHAPTERS 1–9)</span>
+                </div>
+                <div id="cReflectionsList" class="compass-reflections-list"></div>
+              </section>
+
+              <!-- Section 3: Grounded Next Steps -->
+              <section class="compass-block" aria-label="Grounded next steps">
+                <div class="compass-block-head">
+                  <span class="mono">03 · FOUR NEXT STEPS AFTER THE COURSE</span>
+                </div>
+                <div id="cNextStepsList" class="compass-next-grid"></div>
+              </section>
+
+              <footer class="compass-footnote mono" id="cFootnote"></footer>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Crisp Bottom Screen-Stepper (01 / 05) -->
+        <nav class="bottom-stepper no-print" aria-label="Course screens">
+          <button type="button" class="step-arrow-btn mono" id="prevScreenBtn" aria-label="Previous screen">←</button>
+          <div class="step-segments" role="tablist" aria-label="Screen navigation">
+            <button type="button" class="step-seg is-active" data-goto="1" role="tab" aria-selected="true">
+              <span class="mono">01</span>
+              <span class="seg-lbl">Cover</span>
+            </button>
+            <button type="button" class="step-seg" data-goto="2" role="tab" aria-selected="false">
+              <span class="mono">02</span>
+              <span class="seg-lbl">Shift</span>
+            </button>
+            <button type="button" class="step-seg" data-goto="3" role="tab" aria-selected="false">
+              <span class="mono">03</span>
+              <span class="seg-lbl">9 Parts</span>
+            </button>
+            <button type="button" class="step-seg" data-goto="4" role="tab" aria-selected="false">
+              <span class="mono">04</span>
+              <span class="seg-lbl">Reader</span>
+            </button>
+            <button type="button" class="step-seg" data-goto="5" role="tab" aria-selected="false">
+              <span class="mono">05</span>
+              <span class="seg-lbl">Compass</span>
+            </button>
+          </div>
+          <button type="button" class="step-arrow-btn mono" id="nextScreenBtn" aria-label="Next screen">→</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
