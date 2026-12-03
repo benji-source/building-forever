@@ -4073,3 +4073,17 @@ html {
     font-size: 8pt !important;
   }
 }
+
+/* Share feedback line */
+.share-feedback {
+  padding: 8px 16px;
+  font-size: 12.5px;
+  text-align: center;
+}
+.share-feedback p {
+  margin: 0;
+}
+.share-feedback a {
+  color: inherit;
+  text-decoration: underline;
+}
