@@ -732,7 +732,7 @@
 
     host.innerHTML = `
       <div class="practice-card">
-        <span class="mono practice-kicker">BEAT 03 · ${escapeHtml(d.kicker)}</span>
+        <span class="mono practice-kicker">${escapeHtml(d.kicker)}</span>
         <h3 class="practice-title">What’s your real instinct here?</h3>
         <p class="practice-scenario">${escapeHtml(d.scenario)}</p>
 
@@ -776,7 +776,7 @@
 
     host.innerHTML = `
       <div class="practice-card" id="flagSorterCard">
-        <span class="mono practice-kicker">BEAT 03 · ${escapeHtml(fs.kicker)}</span>
+        <span class="mono practice-kicker">${escapeHtml(fs.kicker)}</span>
         <h3 class="practice-title">${escapeHtml(fs.title)}</h3>
         <p class="practice-scenario">${escapeHtml(fs.intro)}</p>
 
@@ -818,7 +818,7 @@
   function renderTwoLetters(host, tl) {
     host.innerHTML = `
       <div class="practice-card" id="twoLettersCard">
-        <span class="mono practice-kicker">BEAT 03 · ${escapeHtml(tl.kicker)}</span>
+        <span class="mono practice-kicker">${escapeHtml(tl.kicker)}</span>
         <h3 class="practice-title">${escapeHtml(tl.title)}</h3>
         <p class="practice-scenario">${escapeHtml(tl.intro)}</p>
 
@@ -989,7 +989,7 @@
         <div class="source-ref">${escapeHtml(s.ref)}</div>
         ${s.he ? `<div class="source-he" lang="he">${escapeHtml(s.he)}</div>` : ""}
         <p class="source-en">${escapeHtml(s.en)}</p>
-        <a class="source-link" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">READ ON ${escapeHtml(s.site).toUpperCase()} ↗</a>
+        ${s.href ? `<a class="source-link" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer">${/^pending/i.test(s.site || "") ? "SECONDARY ESSAY" : `READ ON ${escapeHtml(s.site).toUpperCase()}`} ↗</a>` : ""}
       </li>
     `).join("");
 
@@ -1023,11 +1023,13 @@
     if (gotItLabel) {
       gotItLabel.textContent = isDone ? "Completed" : "Got it";
     }
+    // The end action finishes the chapter once (see the click handler); skipping ahead leaves completion alone.
     if (nextEdgeLabel) {
-      nextEdgeLabel.textContent = mod.num < TOTAL_MODS ? "Next" : "Compass";
+      nextEdgeLabel.textContent = isDone ? (mod.num < TOTAL_MODS ? "Next" : "Compass") : "Finish";
     }
     if (nextModBtn) {
-      nextModBtn.setAttribute("aria-label", mod.num < TOTAL_MODS ? `Next chapter (Chapter 0${mod.num + 1})` : "Open My Compass");
+      const target = mod.num < TOTAL_MODS ? `Chapter 0${mod.num + 1}` : "My Compass";
+      nextModBtn.setAttribute("aria-label", isDone ? `Next: ${target}` : `Finish chapter and continue to ${target}`);
     }
   }
 
@@ -1040,7 +1042,10 @@
 
     document.getElementById("cTrackBadge").textContent = trackLabel;
     document.getElementById("cProgressBadge").textContent = `${doneSet.size} / ${TOTAL_MODS} COMPLETE`;
-    document.getElementById("cEpilogueIntro").textContent = COURSE.epilogueIntro;
+    // The epilogue appears only after all nine chapters are finished; before that, a neutral welcome.
+    document.getElementById("cEpilogueIntro").textContent = doneSet.size >= TOTAL_MODS
+      ? COURSE.epilogueIntro
+      : "Your Compass fills in as you finish each chapter. Read at your own pace, and come back to any chapter whenever you like.";
 
     const cs = COURSE.claritySheet;
     if (cs) {
@@ -1147,12 +1152,17 @@
       shiftsHost.innerHTML = showMods.map((m) => {
         const bRaw = safeRead(`${STORAGE.gutBeforePrefix}${m.num}_${state.track}`);
         const aRaw = safeRead(`${STORAGE.gutAfterPrefix}${m.num}_${state.track}`);
-        const bVal = bRaw !== null ? Number(bRaw) : 50;
-        const aVal = aRaw !== null ? Number(aRaw) : bVal;
-        const delta = aVal - bVal;
-        const deltaTxt = aRaw === null && bRaw === null
-          ? "NOT LOGGED YET"
-          : (aRaw === null ? `BEFORE ${bVal}%` : `BEFORE ${bVal}% → NOW ${aVal}% (${delta >= 0 ? "+" : ""}${delta})`);
+        // Only compute a change when both entries exist for this chapter and track.
+        const bVal = bRaw !== null ? Number(bRaw) : null;
+        const aVal = aRaw !== null ? Number(aRaw) : null;
+        let deltaTxt;
+        if (bVal === null && aVal === null) deltaTxt = "NOT LOGGED YET";
+        else if (bVal === null) deltaTxt = `NOW ${aVal}%`;
+        else if (aVal === null) deltaTxt = `BEFORE ${bVal}%`;
+        else {
+          const delta = aVal - bVal;
+          deltaTxt = `BEFORE ${bVal}% → NOW ${aVal}% (${delta >= 0 ? "+" : ""}${delta})`;
+        }
 
         return `
           <div class="shift-row">
@@ -1161,8 +1171,8 @@
               <span class="mono">${deltaTxt}</span>
             </div>
             <div class="shift-bar-track" aria-hidden="true">
-              <span class="shift-dot-before" style="left:${bVal}%" title="Before: ${bVal}%"></span>
-              <span class="shift-dot-after" style="left:${aVal}%" title="Now: ${aVal}%"></span>
+              ${bVal !== null ? `<span class="shift-dot-before" style="left:${bVal}%" title="Before: ${bVal}%"></span>` : ""}
+              ${aVal !== null ? `<span class="shift-dot-after" style="left:${aVal}%" title="Now: ${aVal}%"></span>` : ""}
             </div>
             <div class="shift-poles-mini mono">
               <span>${escapeHtml(m.gutCheck.leftLabel)}</span>
@@ -1344,10 +1354,9 @@
       return;
     }
 
-    const autoExpand = tokens.length > 0;
 
     listHost.innerHTML = filtered.map((item) => {
-      const isOpen = autoExpand || state.sitOpenIds.has(item.id);
+      const isOpen = state.sitOpenIds.has(item.id);
       const saved = isBookmarked(item.id);
       return `
         <article class="sit-item ${isOpen ? "is-open" : ""} ${item.featured ? "is-featured" : ""}" data-sit-id="${escapeHtml(item.id)}">
@@ -1817,6 +1826,8 @@
     });
 
     document.getElementById("rNextModBtn")?.addEventListener("click", () => {
+      // Finishing a chapter marks it once; a chapter already marked complete is not changed.
+      if (!getCompletedSet().has(state.readMod)) markModuleComplete(state.readMod);
       if (state.readMod < TOTAL_MODS) {
         openModule(state.readMod + 1, "top");
       } else {

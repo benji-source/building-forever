@@ -116,7 +116,7 @@ a:focus-visible {
 @media (min-width: 920px) {
   .desk-layout {
     display: grid;
-    grid-template-columns: minmax(320px, 410px) 1fr;
+    grid-template-columns: minmax(290px, 310px) minmax(0, 1fr);
     align-items: start;
     gap: 48px;
     padding: 36px 56px;
@@ -304,7 +304,7 @@ a:focus-visible {
   }
 
   .app-shell {
-    width: 416px;
+    width: 100%;
     max-width: 100%;
     min-height: 828px;
     border: 1.5px solid var(--ink);
@@ -585,7 +585,7 @@ a:focus-visible {
 }
 
 .kinetic-arrow {
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   font-weight: 700;
 }
 
@@ -651,7 +651,7 @@ a:focus-visible {
 
 .cover-headline .serif-italic {
   font-size: 38px;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .cover-lead {
@@ -754,7 +754,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  background: var(--vermilion);
+  background: var(--vermilion-dark);
   color: #FFFFFF;
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
@@ -766,7 +766,7 @@ a:focus-visible {
 }
 
 .btn-primary:hover {
-  background: var(--vermilion-dark);
+  background: #8E3A1E;
 }
 
 .btn-primary:active {
@@ -802,7 +802,7 @@ a:focus-visible {
 
 .screen-title .serif-italic {
   font-size: 30px;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .badge-outline {
@@ -870,7 +870,7 @@ a:focus-visible {
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0.24em;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   text-transform: uppercase;
   white-space: nowrap;
   transition: color 180ms ease;
@@ -1242,7 +1242,7 @@ input[type="range"]::-moz-range-thumb {
 .reader-num {
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .reader-track-badge {
@@ -1326,6 +1326,16 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink);
 }
 
+/* Desktop reading measure: about 65 characters per line, larger body type */
+@media (min-width: 920px) {
+  .reader-prose {
+    max-width: 680px;
+  }
+  .reader-prose p {
+    font-size: 17px;
+  }
+}
+
 /* Track Callout */
 .track-callout {
   margin: 20px 0;
@@ -1348,7 +1358,7 @@ input[type="range"]::-moz-range-thumb {
 
 .inline-switch {
   font-size: 10.5px;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1388,7 +1398,7 @@ input[type="range"]::-moz-range-thumb {
 .myth-toggle {
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .myth-statement {
@@ -1408,7 +1418,7 @@ input[type="range"]::-moz-range-thumb {
   display: inline-block;
   font-size: 10px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   margin-bottom: 4px;
 }
 
@@ -1442,7 +1452,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .save-status.is-saved {
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .reflection-prompt {
@@ -1495,7 +1505,7 @@ input[type="range"]::-moz-range-thumb {
   display: block;
   font-size: 10px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .acc-title {
@@ -1565,7 +1575,7 @@ input[type="range"]::-moz-range-thumb {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1727,7 +1737,7 @@ html {
 
 @media (min-width: 920px) {
   .app-shell {
-    max-width: 580px;
+    max-width: 760px;
     margin: 0 auto;
   }
 }
@@ -1801,7 +1811,7 @@ html {
 }
 
 .cps-compass-link:hover {
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 /* Resume Banner on Screen 1 */
@@ -2140,7 +2150,7 @@ html {
 .practice-kicker {
   font-size: 10px;
   font-weight: 700;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
   margin-bottom: 6px;
   display: block;
 }
@@ -2880,7 +2890,7 @@ html {
   margin: 0 0 10px;
   font-size: 22px;
   line-height: 1.2;
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 .poster-lead {
@@ -3614,7 +3624,7 @@ html {
   white-space: nowrap;
 }
 .reader-sit-btn:hover {
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 /* ============================================================================
@@ -3777,7 +3787,7 @@ html {
   border-left: 1px solid var(--rule-soft);
 }
 .sit-clear-btn:hover {
-  color: var(--vermilion);
+  color: var(--vermilion-dark);
 }
 
 /* Hairline underline tabs — clean architectural filter, zero pill soup */
