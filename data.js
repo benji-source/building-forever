@@ -493,19 +493,19 @@ window.BF_COURSE_DATA = {
         "women": {
           "label": "FOR A YOUNG WOMAN",
           "prose": [
-            "For a young woman: the home you’ll help build isn’t a backdrop for someone else’s life. One of the talks in the sources says it is largely through the woman of the house that a home becomes “a sanctuary in microcosm,” a place where G-dliness is revealed. An editor’s introduction to those talks adds stronger lines. Those aren’t quoted here as the talk.",
+            "For a young woman: the home you’ll help build isn’t a backdrop for someone else’s life. One of the talks in the sources says it is largely through the woman of the house that a home becomes “a sanctuary in microcosm,” a place where G-dliness is revealed.",
             "She’s called the akeres habayis, the mainstay of the home, the one who sets how it feels to walk in the door. Three mitzvos are especially given to Jewish women. Their details are learned privately, when the time comes."
           ],
           "myths": [
             {
               "myth": "Running the heart of a home is a smaller job than a career or a public role.",
-              "truth": "The sources say a woman’s efforts can turn a home into “a sanctuary in microcosm.” That’s a craft, and a demanding one. The editor’s stronger sentences aren’t quoted here as the talk."
+              "truth": "The sources say a woman’s efforts can turn a home into “a sanctuary in microcosm.” That’s a craft, and a demanding one."
             }
           ],
           "reflect": "A woman can turn a home into a small sanctuary. What would you want people to feel when they walk into yours?",
           "extraSources": [
             {
-              "ref": "The Rebbe, from the body of the adapted talks, “Women as Partners in the Dynamic of Creation,” 5752, section “A Home for a Family: A Sanctuary for G-d.” Not the editorial introduction.",
+              "ref": "The Rebbe, from the body of the adapted talks, “Women as Partners in the Dynamic of Creation,” 5752, section “A Home for a Family: A Sanctuary for G-d.”",
               "en": "It is largely through the efforts of the woman of the house that every home is transformed into “a sanctuary in microcosm,” a place where G-dliness is revealed.",
               "href": "https://www.chabad.org/therebbe/article_cdo/aid/2465315/jewish/Women-as-Partners-in-the-Dynamic-of-Creation-5752-1992.htm",
               "site": "Chabad.org"
@@ -720,7 +720,7 @@ window.BF_COURSE_DATA = {
           "prose": [
             "For a young man: the Torah ties what you look at to what you end up wanting, “so that you do not follow your heart and eyes in your urge to stray” (Numbers 15:39). Guarding your eyes isn’t a small extra. It’s how you keep the closeness you hope to give one person, completely, someday. The details are for someone you trust. This is the reason behind them.",
             "The same goes for touch. These laws aren’t only there to stop something wrong. They keep closeness for the right person and the right time.",
-            "On the date itself, being a mensch looks like this: you came to see a person, not to be entertained. You listen more than you talk. You keep your speech and how you look decent. And you don’t treat her evening, or her dignity, as a test run. (Draft emphasis.)"
+            "On the date itself, being a mensch looks like this: you came to see a person, not to be entertained. You listen more than you talk. You keep your speech and how you look decent. And you don’t treat her evening, or her dignity, as a test run."
           ],
           "myths": [
             {
@@ -729,7 +729,7 @@ window.BF_COURSE_DATA = {
             },
             {
               "myth": "A date is mainly about whether I’m impressed.",
-              "truth": "A date is for seeing a person clearly and treating her with dignity. (Draft framing, to review; it follows from Kiddushin 41a and from “love your neighbor as yourself.”)"
+              "truth": "A date is for seeing a person clearly and treating her with dignity. It follows from Kiddushin 41a and from “love your neighbor as yourself.”"
             }
           ],
           "reflect": "Where do your eyes go when no one’s watching? What would you want to change before you marry?",
@@ -848,7 +848,7 @@ window.BF_COURSE_DATA = {
       "prose": [
         "Anything good in your life is good partly because someone worked at it: your learning, a skill, a friendship you kept going. Marriage is the biggest example. Working at it doesn’t mean something went wrong. The work is what commitment looks like on a Tuesday.",
         "The Torah’s first love story puts the home first and the love after. Isaac brought Rivka into the tent, took her as his wife, and then: “Isaac loved her” (Genesis 24:67). The love grows out of the shared life.",
-        "The Hebrew word for love, ahavah, has the root hav, “give,” inside it. Rabbi Eliyahu Dessler drew a conclusion most of us have backwards. We assume we give to the people we already love. He taught that it also runs the other way: “a person comes to love the one to whom he gives.” (page to verify)",
+        "The Hebrew word for love, ahavah, has the root hav, “give,” inside it. Rabbi Eliyahu Dessler drew a conclusion most of us have backwards. We assume we give to the people we already love. He taught that it also runs the other way: we come to love the people we give to.",
         "Remember the man who loved fish. In a marriage the question is what the other person needs, not only what you get from being near them.",
         "Someone once brought a long, careful analysis of themselves to a person they trusted. The advice they got back was ordinary: at meals, pass the butter, the salt, a glass of water. Love, in that story, starts as something you do. If you want to see it for yourself, try one small unasked kindness a day for a week, for a sibling, a roommate or a parent. On the seventh day, notice whether anything moved.",
         "The ketubah makes the same point in its own way. It’s a legal document full of obligations, and it doesn’t contain a single line about love. The poetry is supposed to be in the life.",
@@ -1189,14 +1189,14 @@ window.BF_COURSE_DATA = {
             "situation": "They’re visibly nervous on Date 1, ramble a little, and then laugh at themselves and ask how your week actually went.",
             "answer": "green",
             "answerLabel": "GREEN FLAG",
-            "why": "Early awkwardness isn’t a character flaw — self-awareness and genuine curiosity about you are. Rabbi Dr. Twerski emphasizes judging real warmth and humility over smooth first-date polish."
+            "why": "They were nervous, laughed at themselves and asked about you. That curiosity is worth noticing."
           },
           {
             "id": "f2",
             "situation": "You ask for two days to think before setting the next date. They keep texting, push for an answer tonight, and joke to friends that you’re “overthinking.”",
             "answer": "red",
             "answerLabel": "HARD RED FLAG",
-            "why": "Pressure plus public mockery combines **boundary disregard** with **contempt** (John Gottman’s #1 predictor of marital breakdown). Someone who punishes a calm pause before marriage will escalate after it."
+            "why": "Pushing for an answer tonight and joking about your pause with friends ignores a reasonable request and turns it into a joke at your expense. A calm “I need a day to think” deserves respect. Notice whether yours does."
           },
           {
             "id": "f3",
@@ -1214,10 +1214,10 @@ window.BF_COURSE_DATA = {
           },
           {
             "id": "f5",
-            "situation": "They mention they’re working with a therapist or mentor on handling stress better after a tough year.",
+            "situation": "After a hard year, they’ve snapped at you twice this month. When you mention it, they say they’re working on their temper and ask what would help you feel respected.",
             "answer": "pause",
             "answerLabel": "PAUSE & TALK",
-            "why": "Getting help is often a sign of real strength, not weakness — Rabbi Dr. Twerski championed honest self-work. Pause only to understand what they’re working on and see steady growth over time, rather than assuming the worst or ignoring real needs."
+            "why": "Irritability under stress is worth a calm conversation, not a verdict. Look for ownership, specifics and steady change over time, and notice whether they can hear your concern without contempt or mockery."
           },
           {
             "id": "f6",
@@ -1411,7 +1411,7 @@ window.BF_COURSE_DATA = {
             "For a young man: the Sages say a man should look for a wife the way someone looks for something he lost, and through someone in between. That line comes from a letter to one young man, so it isn’t a script for everyone. Rivka’s answer is worth learning too. They asked her, “Will you go with this man?” and she said, “I will” (Genesis 24:58). Her yes was her own, and yours has to be. If everyone around you thinks a match is excellent and your heart isn’t there, you’re allowed to say what one young person wrote: the head says there can be no better, and the heart says no. Give yourself time to hear your own feelings, a way to take a no graciously, and the nerve to ask the one question you’re nervous about.",
             "What to look for, first: “A woman who fears G-d, she is to be praised.” Look for yiras Shomayim, tznius and good middos, with a kind eye. Don’t go looking for signs and omens.",
             "On the dates themselves, to review: be a mensch. Listen more than you perform. Notice how she talks about other people, and how you talk about her and about others. Lisa Twerski warns not to brush past hints of disrespect or unkindness just because you’re eager to be married.",
-            "On providing: the ketubah lists a husband’s material obligations. Being ready includes being honest about how you’ll support a home. (The exact shape of that, in your situation, is to think through with someone you trust. The word “protector” is draft framing, to review; what is sourced is the duty to provide and to gladden.)"
+            "On providing: the ketubah lists a husband’s material obligations. Being ready includes being honest about how you’ll support a home. (The exact shape of that, in your situation, is to think through with someone you trust. What is sourced is the duty to provide and to gladden.)"
           ],
           "myths": [
             {
@@ -1441,7 +1441,7 @@ window.BF_COURSE_DATA = {
             },
             {
               "myth": "If he’s impressive or persistent, he must be sincere.",
-              "truth": "Lisa Twerski: don’t project one trait onto someone’s whole character. Watch how he treats people, and whether his word holds. (Draft list of signs, to review with a mentor.)"
+              "truth": "Lisa Twerski: don’t project one trait onto someone’s whole character. Watch how he treats people, and whether his word holds."
             }
           ],
           "reflect": "Write five ikar qualities you most want in a husband, and five tafel preferences you could let go of.",
@@ -1959,7 +1959,7 @@ window.BF_COURSE_DATA = {
         "women": {
           "label": "FOR A YOUNG WOMAN",
           "prose": [
-            "For a young woman: you’ll be the akeres habayis, the mainstay of the home, and the strength for that comes with the responsibility. The talks in the sources say it is largely through the woman of the house that a home becomes “a sanctuary in microcosm.” Making a home in that sense is a craft, not drudgery. An editor’s introduction to those talks isn’t quoted here as the talk.",
+            "For a young woman: you’ll be the akeres habayis, the mainstay of the home, and the strength for that comes with the responsibility. The talks in the sources say it is largely through the woman of the house that a home becomes “a sanctuary in microcosm.” Making a home in that sense is a craft, not drudgery.",
             "Tznius stays a language of dignity: “the King’s daughter who is within.” And the wedding itself should be rich in what matters spiritually, restrained in the extras, and pleasant, without fights.",
             "Three mitzvos are especially given to Jewish women: family purity, a kosher kitchen, and Shabbos and Yom Tov candles. The practical details are learned with a rav at the right time. Here it’s enough to know what they’re for: they’re how a home becomes holy.",
             "One practical shift for year one: don’t make him guess what helps you feel cared for, and don’t assume his quiet means he doesn’t care. Say clearly and kindly what you need, tell him specifically what you respect about him, and leave room for the fact that he’s wired differently than you are."
@@ -2020,17 +2020,17 @@ window.BF_COURSE_DATA = {
           {
             "id": "b",
             "label": "“‘I think we crossed wires — I was picturing a quiet night, and I know you were excited to host. Let’s take two minutes and figure out how to make tonight feel good for both of us.’”",
-            "lens": "That’s what John Gottman calls an early *repair attempt* — naming your feeling without attacking their character. A letter on the Jewish home says it should be different on ordinary weekdays, not only on Shabbos, and that a home lived by the Torah becomes a place for G-d’s Presence. The verse behind it is “And let them make Me a sanctuary that I may dwell among them” (Exodus 25:8). An apology and a small kindness are part of that weekday holiness. One disagreement followed by listening is a different thing from a pattern of humiliation or control."
+            "lens": "That’s what John Gottman calls an early *repair attempt* — naming your feeling without attacking their character."
           },
           {
             "id": "c",
             "label": "“‘You NEVER ask me before inviting people!’ — vent it out so it’s on the table.”",
-            "lens": "Starting harsh triggers instant defensiveness (Gottman’s *harsh startup*). The issue isn’t that you’re frustrated — it’s whether the first sentence opens a door or slams it. A letter on the Jewish home says it should be different on ordinary weekdays, not only on Shabbos, and that a home lived by the Torah becomes a place for G-d’s Presence. The verse behind it is “And let them make Me a sanctuary that I may dwell among them” (Exodus 25:8). An apology and a small kindness are part of that weekday holiness. One disagreement followed by listening is a different thing from a pattern of humiliation or control."
+            "lens": "Starting harsh triggers instant defensiveness (Gottman’s *harsh startup*). The issue isn’t that you’re frustrated — it’s whether the first sentence opens a door or slams it."
           }
         ],
         "twistFact": "Now the answer you get is contempt: “You always make a fuss.”",
         "twistAsk": "What would you do differently than on one mismatched Friday?",
-        "twistInsight": "Neither of you needs a dramatic speech. One honest apology — “I’m sorry I jumped the gun; I care more about how you feel tonight than about hosting” — protects the warmth of the home far more than winning the argument."
+        "twistInsight": "Contempt like “You always make a fuss” is not a misunderstanding to repair in one line. Name what you heard without escalating, and give room to pause: “That sounded like you think I’m always the problem, and it hurts. Can we take ten minutes and come back to this?” If the dismissive tone keeps showing up, watch the pattern, not just this moment."
       },
       "decode": {
         "id": "decode:9",
